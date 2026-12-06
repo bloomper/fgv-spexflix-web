@@ -363,7 +363,8 @@ export function VideoEditor({
             <input
               ref={posterInput}
               type="file"
-              accept="image/jpeg,image/png,image/webp"
+              // TIFF, HEIC/HEIF and SVG are stored converted by the server; the extensions are for browsers that know no HEIC type
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,image/svg+xml,.tif,.tiff,.heic,.heif,.svg"
               className="hidden"
               onChange={(event) => {
                 const file = event.target.files?.[0];
