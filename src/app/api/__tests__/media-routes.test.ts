@@ -35,6 +35,27 @@ describe("GET /api/poster/[id]", () => {
 describe.each([
   ["a poster", posterUpload, "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/poster", "poster.png", "image/png"],
   ["a GIF poster", posterUpload, "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/poster", "poster.gif", "image/gif"],
+  [
+    "a TIFF poster",
+    posterUpload,
+    "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/poster",
+    "poster.tiff",
+    "image/tiff",
+  ],
+  [
+    "a HEIC poster",
+    posterUpload,
+    "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/poster",
+    "IMG_0001.HEIC",
+    "image/heic",
+  ],
+  [
+    "an SVG poster",
+    posterUpload,
+    "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/poster",
+    "poster.svg",
+    "image/svg+xml",
+  ],
   ["subtitles", subtitleUpload, "/api/videos/01933f2a-7c3e-7b1a-9d2e-4f5a6b7c8d9e/subtitles", "sv.vtt", "text/vtt"],
 ])("uploading %s", (_, route, path, name, type) => {
   const upload = (headers: Record<string, string> = {}) => {
