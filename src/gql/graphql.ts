@@ -42,10 +42,12 @@ export type CreditInput = {
 };
 
 /**
- * A scheduled maintenance job: copying the current spex data from Spexipedia in full (SPEX_REFRESH; changes also arrive from its change feed within minutes), and removing uploads that
- * were never used (UPLOAD_CLEANUP).
+ * A scheduled maintenance job: copying the current spex data from Spexipedia in full (SPEX_REFRESH; changes also arrive from its change feed within minutes), removing uploads that
+ * were never used (UPLOAD_CLEANUP), and deleting the users not seen for 36 months, with their watch progress, watch
+ * list, ratings, likes and playlists (RETENTION).
  */
 export type MaintenanceJob =
+  | 'RETENTION'
   | 'SPEX_REFRESH'
   | 'UPLOAD_CLEANUP';
 
