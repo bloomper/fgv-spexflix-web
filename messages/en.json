@@ -587,6 +587,10 @@
       "UPLOAD_CLEANUP": {
         "title": "Upload cleanup",
         "description": "Removes uploads that were started but never used, with their files."
+      },
+      "RETENTION": {
+        "title": "Retention",
+        "description": "Deletes users not seen for 36 months, with their watch progress, watch list, ratings, likes and playlists."
       }
     }
   },

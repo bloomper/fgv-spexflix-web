@@ -587,6 +587,10 @@
       "UPLOAD_CLEANUP": {
         "title": "Städning av uppladdningar",
         "description": "Tar bort uppladdningar som påbörjats men aldrig använts, med sina filer."
+      },
+      "RETENTION": {
+        "title": "Gallring",
+        "description": "Tar bort användare som inte varit inne på 36 månader, med deras tittande, lista, betyg, gillningar och spellistor."
       }
     }
   },
