@@ -52,6 +52,7 @@ type Documents = {
     "mutation VideoUpdate($id: ID!, $input: VideoInput!) { videoUpdate(id: $id, input: $input) { id } }": typeof types.VideoUpdateDocument,
     "mutation VideoSetFile($id: ID!, $uploadId: String!) { videoSetFile(id: $id, uploadId: $uploadId) { id status } }": typeof types.VideoSetFileDocument,
     "mutation VideoPublish($id: ID!, $published: Boolean!) { videoPublish(id: $id, published: $published) { id } }": typeof types.VideoPublishDocument,
+    "mutation VideosPublish($ids: [ID!]) { videosPublish(ids: $ids) }": typeof types.VideosPublishDocument,
     "mutation VideoTrash($id: ID!) { videoTrash(id: $id) { id } }": typeof types.VideoTrashDocument,
     "mutation VideoRestore($id: ID!) { videoRestore(id: $id) { id } }": typeof types.VideoRestoreDocument,
     "mutation VideoDelete($id: ID!) { videoDelete(id: $id) }": typeof types.VideoDeleteDocument,
@@ -118,6 +119,7 @@ const documents: Documents = {
     "mutation VideoUpdate($id: ID!, $input: VideoInput!) { videoUpdate(id: $id, input: $input) { id } }": types.VideoUpdateDocument,
     "mutation VideoSetFile($id: ID!, $uploadId: String!) { videoSetFile(id: $id, uploadId: $uploadId) { id status } }": types.VideoSetFileDocument,
     "mutation VideoPublish($id: ID!, $published: Boolean!) { videoPublish(id: $id, published: $published) { id } }": types.VideoPublishDocument,
+    "mutation VideosPublish($ids: [ID!]) { videosPublish(ids: $ids) }": types.VideosPublishDocument,
     "mutation VideoTrash($id: ID!) { videoTrash(id: $id) { id } }": types.VideoTrashDocument,
     "mutation VideoRestore($id: ID!) { videoRestore(id: $id) { id } }": types.VideoRestoreDocument,
     "mutation VideoDelete($id: ID!) { videoDelete(id: $id) }": types.VideoDeleteDocument,
@@ -312,6 +314,10 @@ export function graphql(source: "mutation VideoSetFile($id: ID!, $uploadId: Stri
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "mutation VideoPublish($id: ID!, $published: Boolean!) { videoPublish(id: $id, published: $published) { id } }"): (typeof documents)["mutation VideoPublish($id: ID!, $published: Boolean!) { videoPublish(id: $id, published: $published) { id } }"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation VideosPublish($ids: [ID!]) { videosPublish(ids: $ids) }"): (typeof documents)["mutation VideosPublish($ids: [ID!]) { videosPublish(ids: $ids) }"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

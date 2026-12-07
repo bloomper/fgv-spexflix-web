@@ -174,6 +174,7 @@ const VideoSetFileMutation = graphql(
 const VideoPublishMutation = graphql(
   `mutation VideoPublish($id: ID!, $published: Boolean!) { videoPublish(id: $id, published: $published) { id } }`
 );
+const VideosPublishMutation = graphql(`mutation VideosPublish($ids: [ID!]) { videosPublish(ids: $ids) }`);
 const VideoTrashMutation = graphql(`mutation VideoTrash($id: ID!) { videoTrash(id: $id) { id } }`);
 const VideoRestoreMutation = graphql(`mutation VideoRestore($id: ID!) { videoRestore(id: $id) { id } }`);
 const VideoDeleteMutation = graphql(`mutation VideoDelete($id: ID!) { videoDelete(id: $id) }`);
@@ -266,6 +267,9 @@ export const videoCreate = async (input: VideoInput) =>
 export const videoUpdate = (id: string, input: VideoInput) => runMutation(VideoUpdateMutation, { id, input });
 export const videoSetFile = (id: string, uploadId: string) => runMutation(VideoSetFileMutation, { id, uploadId });
 export const videoPublish = (id: string, published: boolean) => runMutation(VideoPublishMutation, { id, published });
+/** Publishes the videos given, or with null every unpublished one; only READY videos outside the trash. How many were published. */
+export const videosPublish = async (ids: string[] | null) =>
+  (await runMutation(VideosPublishMutation, { ids }))?.videosPublish ?? 0;
 export const videoTrash = (id: string) => runMutation(VideoTrashMutation, { id });
 export const videoRestore = (id: string) => runMutation(VideoRestoreMutation, { id });
 export const videoDelete = (id: string) => runMutation(VideoDeleteMutation, { id });

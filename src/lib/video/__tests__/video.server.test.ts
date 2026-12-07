@@ -60,6 +60,15 @@ describe("the video client", () => {
     expect(await video.videoCreate({ title: "Ny" } as never)).toEqual({ id: "9" });
   });
 
+  it("publishes many videos and returns how many, none when the server answers nothing", async () => {
+    runMutation.mockResolvedValueOnce({ videosPublish: 3 });
+    expect(await video.videosPublish(["1", "2"])).toBe(3);
+    expect(variables(runMutation)).toEqual({ ids: ["1", "2"] });
+    runMutation.mockResolvedValueOnce(undefined);
+    expect(await video.videosPublish(null)).toBe(0);
+    expect(variables(runMutation)).toEqual({ ids: null });
+  });
+
   it.each([
     ["videoUpdate", ["1", { title: "A" }], { id: "1", input: { title: "A" } }],
     ["videoSetFile", ["1", "up-1"], { id: "1", uploadId: "up-1" }],

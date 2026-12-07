@@ -14,6 +14,7 @@ import {
   videoDelete,
   videoPosterFrame,
   videoPublish,
+  videosPublish,
   videoReprocess,
   videoRestore,
   videoSetFile,
@@ -39,6 +40,7 @@ function changed(videoId?: string) {
   revalidatePath("/manage/videos");
   revalidatePath("/manage/trash");
   revalidatePath("/manage/queue");
+  revalidatePath("/manage/publish");
   revalidatePath("/videos");
   if (videoId) {
     revalidatePath(`/manage/videos/${videoId}`);
@@ -95,6 +97,27 @@ export async function publishVideoAction(id: string, published: boolean): Promis
     await videoPublish(id, published);
     changed(id);
     return null;
+  });
+}
+
+/** The most videos one call publishes by id, as on the server. */
+const MAX_BULK = 1000;
+
+/**
+ * Publishes the videos given, or with null every unpublished one, each as publishVideoAction does; the server leaves
+ * out those not READY or in the trash. How many were published.
+ */
+export async function publishVideosAction(ids: string[] | null): Promise<ActionResult<number>> {
+  if (ids !== null && (ids.length > MAX_BULK || !ids.every((id) => ID.test(id)))) {
+    throw new Error("Invalid ids");
+  }
+  return editor(async () => {
+    const count = await videosPublish(ids);
+
+    changed();
+    collectionsChanged();
+    revalidatePath("/");
+    return count;
   });
 }
 

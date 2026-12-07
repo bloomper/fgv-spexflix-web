@@ -239,6 +239,7 @@
     "collections": "Collections",
     "credits": "Credits",
     "manageCollections": "Collections",
+    "publish": "Publish",
     "liked": "Liked",
     "playlists": "Playlists",
     "top": "Top list"
@@ -356,6 +357,23 @@
     "confirmDelete": "Delete {title} and its files for good?",
     "emptyTrash": "Empty the trash",
     "confirmEmpty": "Delete everything in the trash and its files for good?"
+  },
+  "BulkPublish": {
+    "title": "Publish",
+    "description": "Unpublished videos that are processed, e.g. after an import: publish some or all at once.",
+    "videos": "Videos",
+    "none": "Nothing to publish.",
+    "notReady": "{count, plural, one {# unpublished video is not processed yet} other {# unpublished videos are not processed yet}}. Only processed videos can be published.",
+    "queue": "See processing",
+    "selectAll": "Select all",
+    "select": "Select {title}",
+    "publishSelected": "Publish selected ({count})",
+    "publishAll": "Publish all unpublished ({count})",
+    "confirmSelected": "Publish {count, plural, one {# video} other {# videos}}?",
+    "confirmAll": "Publish all {count} unpublished?",
+    "confirmText": "They become visible to everyone with access to Spexflix at once. Each can be unpublished again on its own page.",
+    "publish": "Publish",
+    "published": "{count, plural, one {# video published} other {# videos published}}"
   },
   "Audit": {
     "title": "Change log",
