@@ -167,6 +167,11 @@ The theme, the shadcn components and the application shell come from `@bloomper/
 - **Editors** work under `/manage` (videos, collections, the processing queue, the trash, the change log), **admins**
   under
   `/admin` (storage, settings). Only `READY` videos can be published.
+- **Publishing many at once** (`/manage/publish`, _Publicera_): after an import every video arrives unpublished.
+  `BulkPublish` (`src/components/video/bulk-publish.client.tsx`) lists the unpublished `READY` videos with checkboxes,
+  _Publish selected (n)_ and _Publish all (n)_, asks first, and `publishVideosAction` (`videosPublish`) publishes each
+  as the editor page's switch would; it says how many unpublished videos are not processed yet. Collections have no
+  published state of their own (they show once they hold a listed video), so they are not listed.
 
 ## Look
 
@@ -187,7 +192,7 @@ drops query strings.
 Custom events go through `track()` (`src/utils/umami.ts`; import it as `trackEvent` where `track` is a variable), a
 no-op when the tracker isn't loaded. Event data is enum values, counts and booleans only — never names, emails, ids or
 typed text. Events: `video-create` (`defaultKind`), `video-rate` (`rating`), `video-upload` (`replaced`),
-`video-publish` (`published`), `video-play` (once per page),
+`video-publish` (`published`), `videos-publish` (`count`, `all`), `video-play` (once per page),
 `watch-list` (`listed`), `video-like` (`liked`), `playlist-create`, `playlist-add` (`clip`, `created`), `video-next`
 (`automatic`, `playlist`), `video-random`, `video-watched` (`watched`), `continue-forget`, `collection-create`
 (`videos`), `language-change` and `theme-change`.

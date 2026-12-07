@@ -239,6 +239,7 @@
     "collections": "Samlingar",
     "credits": "Medverkande",
     "manageCollections": "Samlingar",
+    "publish": "Publicera",
     "liked": "Gillat",
     "playlists": "Spellistor",
     "top": "Topplistan"
@@ -356,6 +357,23 @@
     "confirmDelete": "Radera {title} och dess filer för gott?",
     "emptyTrash": "Töm papperskorgen",
     "confirmEmpty": "Radera allt i papperskorgen och filerna för gott?"
+  },
+  "BulkPublish": {
+    "title": "Publicera",
+    "description": "Opublicerade filmer som är färdigbearbetade, t.ex. efter en import: publicera några eller alla på en gång.",
+    "videos": "Filmer",
+    "none": "Inget att publicera.",
+    "notReady": "{count, plural, one {# opublicerad film är inte färdigbearbetad än} other {# opublicerade filmer är inte färdigbearbetade än}}. Bara färdigbearbetade filmer kan publiceras.",
+    "queue": "Se bearbetningen",
+    "selectAll": "Markera alla",
+    "select": "Markera {title}",
+    "publishSelected": "Publicera markerade ({count})",
+    "publishAll": "Publicera alla opublicerade ({count})",
+    "confirmSelected": "Publicera {count, plural, one {# film} other {# filmer}}?",
+    "confirmAll": "Publicera alla {count} opublicerade?",
+    "confirmText": "De syns genast för alla med tillgång till Spexflix. Var och en kan avpubliceras igen på sin egen sida.",
+    "publish": "Publicera",
+    "published": "{count, plural, one {# film publicerad} other {# filmer publicerade}}"
   },
   "Audit": {
     "title": "Ändringslogg",
