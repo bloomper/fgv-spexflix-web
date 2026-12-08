@@ -678,7 +678,25 @@
     "view": "Show the collection",
     "delete": "Delete the collection",
     "confirmDelete": "Delete the collection?",
-    "confirmDeleteText": "The videos stay."
+    "confirmDeleteText": "The videos stay.",
+    "restructure": {
+      "title": "Merge and split",
+      "text": "For what an import grouped wrongly: the parts of one show that arrived as several collections, or two shows in one. The videos are not changed.",
+      "split": "Split the collection…",
+      "merge": "Merge other collections…",
+      "splitText": "The chosen videos move to a new collection, in the order they have here. At least one video must stay.",
+      "splitTitle": "Title of the new collection",
+      "splitTitleDefault": "{title} – part 2",
+      "splitVideos": "Videos to move ({selected} of {total})",
+      "splitAll": "At least one video must stay in the collection.",
+      "splitConfirm": "{count, plural, =0 {Split} one {Move # video} other {Move # videos}}",
+      "splitDone": "{count, plural, one {# video was moved} other {# videos were moved}} to the new collection",
+      "mergeText": "The videos of the chosen collections are added at the end of this one, in their order and without repeating one it already holds. The other collections are removed (collections have no trash; the change log shows what they held).",
+      "mergeSummary": "{count, plural, one {One collection is} other {# collections are}} merged into this one and removed.",
+      "mergeConfirm": "{count, plural, =0 {Merge} one {Merge one collection} other {Merge # collections}}",
+      "mergeDone": "{added, plural, one {# video added} other {# videos added}}, {removed, plural, one {# collection removed} other {# collections removed}}",
+      "videoCount": "{count, plural, one {# video} other {# videos}}"
+    }
   },
   "SpexPicker": {
     "spex": "Spex",
