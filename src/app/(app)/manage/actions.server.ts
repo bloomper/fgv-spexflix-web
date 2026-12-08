@@ -6,6 +6,8 @@ import {
   creditsSet,
   collectionCreate,
   collectionDelete,
+  collectionsMerge,
+  collectionSplit,
   collectionUpdate,
   getSpexifyTracks,
   searchSpex,
@@ -228,6 +230,38 @@ export async function updateCollectionAction(id: string, input: CollectionInput)
     await collectionUpdate(id, input);
     collectionsChanged(id);
     return null;
+  });
+}
+
+export type MergeResult = { added: number; removed: number };
+
+/** Merges the other collections into this one: their videos are appended, and they are removed. */
+export async function mergeCollectionsAction(targetId: string, sourceIds: string[]): Promise<ActionResult<MergeResult | undefined>> {
+  requireId(targetId);
+  sourceIds.forEach(requireId);
+  return editor(async () => {
+    const result = await collectionsMerge(targetId, sourceIds);
+
+    collectionsChanged(targetId);
+    sourceIds.forEach(collectionsChanged);
+    return result?.collectionsMerge;
+  });
+}
+
+/** Moves the videos into a new collection; returns its id. */
+export async function splitCollectionAction(
+  collectionId: string,
+  videoIds: string[],
+  title: string
+): Promise<ActionResult<string | undefined>> {
+  requireId(collectionId);
+  videoIds.forEach(requireId);
+  return editor(async () => {
+    const result = await collectionSplit(collectionId, videoIds, title.slice(0, 255));
+
+    collectionsChanged(collectionId);
+    collectionsChanged(result?.collectionSplit.id);
+    return result?.collectionSplit.id;
   });
 }
 

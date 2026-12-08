@@ -78,6 +78,8 @@ type Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": typeof types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": typeof types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": typeof types.CollectionUpdateDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": typeof types.CollectionsMergeDocument,
+    "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": typeof types.CollectionSplitDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": typeof types.CollectionDeleteDocument,
 };
 const documents: Documents = {
@@ -145,6 +147,8 @@ const documents: Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": types.CollectionUpdateDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": types.CollectionsMergeDocument,
+    "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": types.CollectionSplitDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": types.CollectionDeleteDocument,
 };
 
@@ -418,6 +422,14 @@ export function graphql(source: "mutation CollectionCreate($input: CollectionInp
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }"): (typeof documents)["mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"): (typeof documents)["\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"): (typeof documents)["\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

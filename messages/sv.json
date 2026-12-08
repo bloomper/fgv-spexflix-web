@@ -678,7 +678,25 @@
     "view": "Visa samlingen",
     "delete": "Radera samlingen",
     "confirmDelete": "Radera samlingen?",
-    "confirmDeleteText": "Filmerna finns kvar."
+    "confirmDeleteText": "Filmerna finns kvar.",
+    "restructure": {
+      "title": "Slå ihop och dela upp",
+      "text": "För det en import grupperat fel: delarna av en föreställning som blev flera samlingar, eller två föreställningar i en. Filmerna ändras inte.",
+      "split": "Dela upp samlingen…",
+      "merge": "Slå ihop med andra samlingar…",
+      "splitText": "De valda filmerna flyttas till en ny samling, i samma ordning som här. Minst en film måste vara kvar.",
+      "splitTitle": "Titel på den nya samlingen",
+      "splitTitleDefault": "{title} – del 2",
+      "splitVideos": "Filmer att flytta ({selected} av {total})",
+      "splitAll": "Minst en film måste vara kvar i samlingen.",
+      "splitConfirm": "{count, plural, =0 {Dela upp} one {Flytta # film} other {Flytta # filmer}}",
+      "splitDone": "{count, plural, one {# film flyttades} other {# filmer flyttades}} till den nya samlingen",
+      "mergeText": "Filmerna i de valda samlingarna läggs sist i den här, i sin ordning och utan att upprepa en film som redan finns. De andra samlingarna tas bort (papperskorg finns inte för samlingar; ändringsloggen visar vad de innehöll).",
+      "mergeSummary": "{count, plural, one {En samling} other {# samlingar}} slås ihop med den här och tas bort.",
+      "mergeConfirm": "{count, plural, =0 {Slå ihop} one {Slå ihop med en samling} other {Slå ihop med # samlingar}}",
+      "mergeDone": "{added, plural, one {# film lades till} other {# filmer lades till}}, {removed, plural, one {# samling togs bort} other {# samlingar togs bort}}",
+      "videoCount": "{count, plural, one {# film} other {# filmer}}"
+    }
   },
   "SpexPicker": {
     "spex": "Spex",
