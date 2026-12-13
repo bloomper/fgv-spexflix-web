@@ -80,6 +80,7 @@ function video(id, title, extra = {}) {
     height: 720,
     published: true,
     publishedAt: "2026-10-01T10:00:00Z",
+    participantsOnly: false,
     trashedAt: null,
     originalName: "nobel.mp4",
     originalSize: 1000000,
@@ -196,7 +197,8 @@ function requireUser(persona) {
   return persona;
 }
 
-const listed = (v) => v.published && v.status === "READY" && !v.trashedAt;
+// Videos for participants are listed for editors only here: no persona was active in any spex (Spexregister)
+const listed = (v) => v.published && v.status === "READY" && !v.trashedAt && !v.participantsOnly;
 const visible = (persona) => state.videos.filter((v) => !v.trashedAt && (listed(v) || isEditor(persona)));
 const sortedKinds = () => [...state.kinds].sort((a, b) => a.position - b.position);
 const kindOf = (kindId) => ({
@@ -692,7 +694,11 @@ const resolvers = {
     const found = videoById(id);
 
     found.spex = spexOf(input.spexIds);
+    if (input.participantsOnly && found.spex.length === 0) {
+      throw new GraphQLError("BAD_REQUEST", "Bara en film om ett spex kan visas för de medverkande. Välj ett spex först.");
+    }
     Object.assign(found, {
+      participantsOnly: input.participantsOnly ?? found.participantsOnly,
       title: input.title || found.title,
       year: input.year ?? found.year,
       kindId: input.kindId ?? found.kindId,

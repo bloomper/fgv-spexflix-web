@@ -68,7 +68,7 @@ const VideoQuery = graphql(`
     query Video($id: ID!) {
         video(id: $id) {
             id title year kind { ...KindFields } performance performanceDate description status failure durationMs width height
-            published publishedAt trashedAt originalName originalSize originalKept hasThumbnails posterSeconds
+            published publishedAt participantsOnly trashedAt originalName originalSize originalKept hasThumbnails posterSeconds
             progressSeconds finished inWatchList liked likeCount myRating averageRating ratingCount createdAt lastModifiedAt
             spex { id title year revival parentId familyId categoryId categoryName }
             renditions { height width bitrateKbps copied size }
