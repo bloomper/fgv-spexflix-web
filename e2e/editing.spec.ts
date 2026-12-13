@@ -63,6 +63,20 @@ test.describe("Editing a video", () => {
     await expect(page.getByLabel("Föreställning", { exact: true })).toHaveValue("Andra föreställningen");
   });
 
+  test("shows a video about a spex only to those active in it", async ({ page, loginAs }) => {
+    await page.goto(`/manage/videos/${uuidOf(1)}`);
+    await page.getByRole("checkbox", { name: /Bara för medverkande i spexet/ }).click();
+    await page.getByRole("button", { name: "Spara", exact: true }).click();
+    await expect(page.getByText("Sparat")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("checkbox", { name: /Bara för medverkande i spexet/ })).toBeChecked();
+
+    // No viewer in the mock was active in the spex
+    await loginAs("viewer");
+    await page.goto("/videos");
+    await expect(page.getByRole("link", { name: /Nobel/ })).toHaveCount(0);
+  });
+
   test("sets chapters, one linked to a track in Spexify", async ({ page, mock }) => {
     await page.goto(`/manage/videos/${uuidOf(1)}`);
     await expect(page.getByText("Markera var numren börjar, och koppla dem till låtarna i Spexify.")).toBeVisible();

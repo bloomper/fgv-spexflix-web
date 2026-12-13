@@ -107,6 +107,10 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   which also takes it off "continue watching", where each card has a button for it).
 - **Collections** (`/collections`, edited under `/manage/collections`) are videos in an order of their own; listeners
   see only listed videos. EDITOR creates and changes them, ADMIN deletes them.
+- **Only for participants** (`Video.participantsOnly`, the check box in `VideoForm`, only for a video about a spex): the
+  server shows such a video only to members active in one of its spex (it asks Spexregister) and to editors, and
+  leaves it out of every list for anyone else; the video page shows a _Bara för medverkande i spexet_ badge. Don't call
+  it _Medverkande_: that is the credits. In the mock backend nobody was active in any spex.
 - **Credits** (Medverkande): editors list names with what each does or plays (`CreditsEditor` on the edit page,
   `creditsSet`); the video page lists them, `/credits` everyone and `/credits/[name]` (`creditHref`) a name's videos.
 - **Signed playback addresses** run out (the video's length plus four hours from when the page was rendered), and Next

@@ -4,6 +4,7 @@ import * as React from "react";
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
+import { Checkbox } from "@bloomper/fgv-web-ui/ui/checkbox";
 import { Input } from "@bloomper/fgv-web-ui/ui/input";
 import { Label } from "@bloomper/fgv-web-ui/ui/label";
 import { Textarea } from "@bloomper/fgv-web-ui/ui/textarea";
@@ -22,11 +23,12 @@ export type VideoFormValues = {
   performance?: string | null;
   performanceDate?: string | null;
   description?: string | null;
+  participantsOnly?: boolean | null;
 };
 
 /**
  * A video's fields. Its spex are searched in Spexipedia, or it is marked as not about any; the title and year
- * default to the main spex's.
+ * default to the main spex's. A video about a spex can be shown only to those active in it (Spexregister).
  */
 export function VideoForm({
   kinds,
@@ -54,6 +56,7 @@ export function VideoForm({
   const [performance, setPerformance] = useState(initial?.performance ?? "");
   const [performanceDate, setPerformanceDate] = useState(initial?.performanceDate ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
+  const [participantsOnly, setParticipantsOnly] = useState(initial?.participantsOnly ?? false);
   const [pending, startTransition] = useTransition();
   const main = spex[0];
 
@@ -68,6 +71,7 @@ export function VideoForm({
         performance: performance.trim() || null,
         performanceDate: performanceDate.trim() || null,
         description: description.trim() || null,
+        participantsOnly: participantsOnly && spex.length > 0,
       });
     });
   };
@@ -156,6 +160,21 @@ export function VideoForm({
           onChange={(event) => setDescription(event.target.value)}
         />
       </div>
+      <label className="flex items-start gap-2 text-sm has-disabled:opacity-60">
+        <Checkbox
+          className="relative mt-0.5 after:absolute after:-inset-2"
+          checked={participantsOnly && spex.length > 0}
+          disabled={spex.length === 0}
+          onCheckedChange={(checked) => setParticipantsOnly(checked)}
+        />
+        <span>
+          <span className="block font-medium">{t("participantsOnly")}</span>
+          <span className="text-muted-foreground block text-xs">
+            {t("participantsOnlyText")}
+            {spex.length === 0 && ` ${t("participantsOnlyNeedsSpex")}`}
+          </span>
+        </span>
+      </label>
       <Button
         type="submit"
         disabled={pending || (spex.length === 0 && !(none && title.trim()))}

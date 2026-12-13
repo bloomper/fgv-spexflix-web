@@ -66,6 +66,8 @@ describe("VideoForm", () => {
         performance: null,
         performanceDate: null,
         description: null,
+
+        participantsOnly: false,
       })
     );
   });
@@ -110,6 +112,8 @@ describe("VideoForm", () => {
         performance: "Premiären",
         performanceDate: "1993-02-12",
         description: "Inspelad live",
+
+        participantsOnly: false,
       })
     );
   });
@@ -180,5 +184,25 @@ describe("VideoForm", () => {
 
     expect(screen.getByRole("checkbox", { name: "none" })).toBeChecked();
     expect(screen.getByRole("button", { name: "Spara" })).toBeEnabled();
+    // Only a video about a spex is for participants
+    expect(screen.getByRole("checkbox", { name: /participantsOnly/ })).toHaveAttribute("data-disabled");
+  });
+
+  it("shows a video about a spex only to those active in it when asked", async () => {
+    const onSubmit = vi.fn().mockResolvedValue(true);
+
+    render(
+      <VideoForm
+        kinds={KINDS}
+        submitLabel="Spara"
+        onSubmit={onSubmit}
+        initial={{ spex: [NOBEL_REVIVAL], title: "Nobel", kind: { id: "k-show" }, participantsOnly: true }}
+      />
+    );
+
+    expect(screen.getByRole("checkbox", { name: /participantsOnly/ })).toBeChecked();
+    await userEvent.click(screen.getByRole("checkbox", { name: /participantsOnly/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Spara" }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ participantsOnly: false })));
   });
 });

@@ -132,6 +132,7 @@ export default async function VideoPage({
             <Badge variant="secondary">{kindName(video.kind, locale)}</Badge>
             {main?.revival && <Badge variant="secondary">{tv("revival")}</Badge>}
             {!video.published && <Badge variant="outline">{tv("unpublished")}</Badge>}
+            {video.participantsOnly && <Badge variant="outline">{tv("participantsOnly")}</Badge>}
           </div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{video.title}</h1>
           <p className="text-muted-foreground text-sm">
