@@ -111,8 +111,13 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   server shows such a video only to members active in one of its spex (it asks Spexregister) and to editors, and
   leaves it out of every list for anyone else; the video page shows a _Bara för medverkande i spexet_ badge. Don't call
   it _Medverkande_: that is the credits. In the mock backend nobody was active in any spex.
-- **Credits** (Medverkande): editors list names with what each does or plays (`CreditsEditor` on the edit page,
-  `creditsSet`); the video page lists them, `/credits` everyone and `/credits/[name]` (`creditHref`) a name's videos.
+- **Credits** (Medverkande): editors list who takes part with what each does or plays (`CreditsEditor` on the edit
+  page, `creditsSet`). Typing a name searches Spexregister (`searchSpexareAction`); a picked spexare is stored by id and
+  always shown by Spexregister's name, nicknames set off by `CreditName`; a name left as typed is someone outside FGV.
+  A spexare Spexregister does not name reaches editors only, as _Okänd spexare_, and saving keeps them. The video page
+  lists the credits, `/credits` everyone, and `creditHref` leads to `/credits/spexare/[id]` or `/credits/[name]`. A
+  spexare's page links to them in Spexregister for users the switcher offers Spexregister (`spexregisterSpexareUrl`).
+  In the mock backend Spexregister has two spexare, Bertil ”Basen” Basson and Cecilia Ceder.
 - **Signed playback addresses** run out (the video's length plus four hours from when the page was rendered), and Next
   keeps visited pages alive. `Watch` therefore renews them with `playbackAction` when a page whose addresses are about
   to run out is looked at again, and `VideoPlayer` renews once (`onRenew`) when loading fails, before showing the

@@ -792,7 +792,7 @@
     "videos": "{count, plural, one {# video} other {# videos}}",
     "all": "Everyone credited",
     "nothing": "The name is in no video.",
-    "editText": "Names and what each does or plays, in the order shown on the video's page.",
+    "editText": "Who takes part and what each does or plays, in the order shown on the video's page. Pick spexare from Spexregister, so that they are always credited by the same name; type the name of anyone who is not there.",
     "name": "Name",
     "role": "Role or task",
     "rolePlaceholder": "e.g. Cleopatra or Director",
@@ -801,7 +801,13 @@
     "remove": "Remove {name}",
     "add": "Add a credit",
     "save": "Save credits",
-    "saved": "The credits were saved."
+    "saved": "The credits were saved.",
+    "unnamedSpexare": "Unknown spexare",
+    "inSpexregister": "Show in Spexregister",
+    "searching": "Searching Spexregister…",
+    "fromSpexregister": "Spexare in Spexregister",
+    "unlink": "Unlink {name} from Spexregister",
+    "unnamedHelp": "The spexare is not published in Spexregister, or Spexregister cannot be reached right now. The link is saved as it is."
   },
   "Hero": {
     "featured": "Featured",
