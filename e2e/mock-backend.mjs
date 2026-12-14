@@ -58,6 +58,11 @@ const REVIVAL = {
   categoryName: "Chalmersspexet",
 };
 const SPEXREGISTER = [SPEX, REVIVAL];
+// Published spexare in Spexregister, for credits (fictitious), by the name as Spexipedia shows it
+const SPEXARE = [
+  { id: "0190a3c4-0000-7000-8000-0000000000a1", name: "Bertil ”Basen” Basson" },
+  { id: "0190a3c4-0000-7000-8000-0000000000a2", name: "Cecilia Ceder" },
+];
 /** The linked spex, as the server copies them from Spexregister. */
 const spexOf = (ids) => (ids ?? []).map((id) => SPEXREGISTER.find((spex) => spex.id === id)).filter(Boolean);
 /** Whether the video is about the spex or, when it is an original, one of its revivals. */
@@ -218,7 +223,14 @@ const personal = (v) => ({
   liked: state.liked.includes(v.id),
   likeCount: (state.otherLikes[v.id] ?? 0) + (state.liked.includes(v.id) ? 1 : 0),
   watchCount: state.finished.has(v.id) ? 1 : 0,
-  credits: v.credits ?? [],
+  credits: (v.credits ?? []).map(shownCredit),
+});
+/** A spexare's name is Spexregister's, unknown while it is down; anyone else's is as written. */
+const spexareName = (id) => (state.spexregisterUp ? (SPEXARE.find((spexare) => spexare.id === id)?.name ?? null) : null);
+const shownCredit = (credit) => ({
+  name: credit.spexareId ? spexareName(credit.spexareId) : credit.name,
+  role: credit.role ?? null,
+  spexareId: credit.spexareId ?? null,
 });
 const playlistOut = (persona, playlist) => {
   const items = playlist.items
@@ -739,9 +751,12 @@ const resolvers = {
     visible(persona)
       .filter((v) => isEditor(persona) || listed(v))
       .forEach((v) =>
-        (v.credits ?? []).forEach((credit) => {
-          const key = credit.name.toLowerCase();
-          const entry = counts.get(key) ?? { name: credit.name, videos: new Set() };
+        (v.credits ?? []).map(shownCredit).forEach((credit) => {
+          if (!credit.name) {
+            return;
+          }
+          const key = credit.spexareId ? `s:${credit.spexareId}` : `n:${credit.name.toLowerCase()}`;
+          const entry = counts.get(key) ?? { name: credit.name, spexareId: credit.spexareId, videos: new Set() };
 
           entry.videos.add(v.id);
           counts.set(key, entry);
@@ -749,16 +764,18 @@ const resolvers = {
       );
     return {
       credits: [...counts.values()]
-        .map((entry) => ({ name: entry.name, videoCount: entry.videos.size }))
+        .map((entry) => ({ name: entry.name, videoCount: entry.videos.size, spexareId: entry.spexareId }))
         .sort((a, b) => a.name.localeCompare(b.name, "sv")),
     };
   },
-  CreditVideos: (persona, { name }) => ({
+  CreditVideos: (persona, { name, spexareId }) => ({
     creditVideos: visible(persona)
       .filter((v) => isEditor(persona) || listed(v))
       .flatMap((v) => {
-        const credit = (v.credits ?? []).find(
-          (candidate) => candidate.name.toLowerCase() === name.trim().toLowerCase()
+        const credit = (v.credits ?? []).find((candidate) =>
+          spexareId
+            ? candidate.spexareId === spexareId
+            : !candidate.spexareId && candidate.name.toLowerCase() === (name ?? "").trim().toLowerCase()
         );
 
         return credit ? [{ role: credit.role ?? null, video: personal(v) }] : [];
@@ -767,9 +784,28 @@ const resolvers = {
   CreditsSet: (persona, { videoId, credits }) => {
     requireEditor(persona);
     videoById(videoId).credits = credits
-      .filter((credit) => credit.name.trim())
-      .map((credit) => ({ name: credit.name.trim(), role: credit.role ?? null }));
+      .filter((credit) => credit.spexareId || credit.name?.trim())
+      .map((credit) =>
+        credit.spexareId
+          ? { spexareId: credit.spexareId, role: credit.role ?? null }
+          : { name: credit.name.trim(), role: credit.role ?? null }
+      );
     return { creditsSet: { id: videoId } };
+  },
+  CreditSpexare: (persona, { id }) => {
+    const name = spexareName(id);
+
+    return { creditSpexare: name ? { id, name } : null };
+  },
+  SpexareSearch: (persona, { q }) => {
+    requireEditor(persona);
+    const words = q.toLowerCase().split(/\s+/).filter((word) => word.length >= 2);
+
+    return {
+      spexareSearch: state.spexregisterUp
+        ? SPEXARE.filter((spexare) => words.length && words.every((word) => spexare.name.toLowerCase().includes(word)))
+        : [],
+    };
   },
   ChaptersSet: (persona, { videoId, chapters }) => {
     requireEditor(persona);

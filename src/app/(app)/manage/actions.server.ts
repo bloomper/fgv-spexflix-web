@@ -11,6 +11,7 @@ import {
   collectionUpdate,
   getSpexifyTracks,
   searchSpex,
+  spexareSearch,
   subtitleRemove,
   videoCreate,
   videoDelete,
@@ -56,6 +57,11 @@ const admin = <T>(work: () => Promise<T>) => withPolicyAction(Policies.admin.req
 
 export async function searchSpexAction(q: string) {
   return editor(async () => searchSpex(q.slice(0, 100)));
+}
+
+/** Published spexare in Spexregister matching what is typed, for crediting them. */
+export async function searchSpexareAction(q: string) {
+  return editor(async () => (q.trim().length < 2 ? [] : spexareSearch(q.trim().slice(0, 100))));
 }
 
 export async function spexifyTracksAction(videoId: string) {
@@ -172,7 +178,11 @@ export async function setCreditsAction(id: string, credits: CreditInput[]): Prom
   return editor(async () => {
     await creditsSet(
       id,
-      credits.map((credit) => ({ name: credit.name.trim(), role: credit.role?.trim() || null }))
+      credits.map((credit) =>
+        credit.spexareId
+          ? { spexareId: credit.spexareId, role: credit.role?.trim() || null }
+          : { name: credit.name?.trim() || null, role: credit.role?.trim() || null }
+      )
     );
     changed(id);
     revalidatePath("/credits", "layout");

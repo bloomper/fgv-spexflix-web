@@ -23,6 +23,32 @@ test.describe("Credits, the top list and a random video", () => {
     await expect(page.getByRole("link", { name: /Anna Andersson/ })).toBeVisible();
   });
 
+  test("an editor credits a spexare from Spexregister, whom viewers find by the one name there", async ({
+    page,
+    loginAs,
+  }) => {
+    await loginAs("editor");
+    await page.goto(`/manage/videos/${uuidOf(1)}`);
+    const credits = page.getByRole("region", { name: "Medverkande" });
+
+    await credits.getByRole("button", { name: "Lägg till medverkande" }).click();
+    await credits.getByLabel("Namn", { exact: true }).fill("basen");
+    await credits.getByRole("button", { name: "Bertil ”Basen” Basson" }).click();
+    await expect(credits.getByLabel("Namn", { exact: true })).toHaveCount(0);
+    await credits.getByLabel("Roll eller uppgift").fill("Regi");
+    await credits.getByRole("button", { name: "Spara medverkande" }).click();
+    await expect(page.getByText("De medverkande är sparade.")).toBeVisible();
+
+    await loginAs("viewer");
+    await page.goto(`/videos/${uuidOf(1)}`);
+    await page.getByRole("link", { name: "Bertil ”Basen” Basson" }).click();
+    await expect(page).toHaveURL(/\/credits\/spexare\/0190a3c4-0000-7000-8000-0000000000a1$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Bertil ”Basen” Basson" })).toBeVisible();
+    await expect(page.getByText("1 film")).toBeVisible();
+    // Spexregister's address is not configured in the e2e run, so nobody is offered a link there
+    await expect(page.getByRole("link", { name: "Visa i Spexregistret" })).toHaveCount(0);
+  });
+
   test("the top list ranks by tabs and says each number", async ({ page, loginAs }) => {
     await loginAs("viewer");
     await page.goto("/top");

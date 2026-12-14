@@ -5,6 +5,7 @@ import { Pencil } from "lucide-react";
 import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { PosterImage } from "@/components/video/poster-image.client";
+import { CreditName } from "@/components/credit-name";
 import { creditHref } from "@/lib/credits";
 import { getMe, getPlayback, getPlaylist, getPlaylists, getVideo, spexifyUrl } from "@/lib/video/video.server";
 import { kindName } from "@/utils/format";
@@ -167,14 +168,14 @@ export default async function VideoPage({
               <ul className="mt-1 grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
                 {video.credits.map((credit, i) => (
                   <li
-                    key={`${credit.name}-${i}`}
+                    key={`${credit.spexareId ?? credit.name}-${i}`}
                     className="flex min-w-0 gap-2"
                   >
                     <Link
-                      href={creditHref(credit.name)}
+                      href={creditHref(credit)}
                       className="text-link hover:text-link/80 truncate"
                     >
-                      {credit.name}
+                      {credit.name ? <CreditName name={credit.name} /> : tc("unnamedSpexare")}
                     </Link>
                     {credit.role && <span className="text-muted-foreground truncate">{credit.role}</span>}
                   </li>

@@ -73,7 +73,7 @@ const VideoQuery = graphql(`
             spex { id title year revival parentId familyId categoryId categoryName }
             renditions { height width bitrateKbps copied size }
             chapters { startSeconds title spexifyTrackId spexifyTrackTitle }
-            credits { name role }
+            credits { name role spexareId }
             subtitles { language label }
             job { id status progress attempts error createdAt startedAt finishedAt }
             collections { id title }
@@ -184,12 +184,22 @@ const VideoPosterFrameMutation = graphql(
 const VideoReprocessMutation = graphql(`mutation VideoReprocess($id: ID!) { videoReprocess(id: $id) { id } }`);
 const CreditsQuery = graphql(`
     query Credits {
-        credits { name videoCount }
+        credits { name videoCount spexareId }
     }
 `);
 const CreditVideosQuery = graphql(`
-    query CreditVideos($name: String!) {
-        creditVideos(name: $name) { role video { ...VideoCardFields } }
+    query CreditVideos($name: String, $spexareId: ID) {
+        creditVideos(name: $name, spexareId: $spexareId) { role video { ...VideoCardFields } }
+    }
+`);
+const CreditSpexareQuery = graphql(`
+    query CreditSpexare($id: ID!) {
+        creditSpexare(id: $id) { id name }
+    }
+`);
+const SpexareSearchQuery = graphql(`
+    query SpexareSearch($q: String!) {
+        spexareSearch(q: $q) { id name }
     }
 `);
 const CreditsSetMutation = graphql(
@@ -286,8 +296,15 @@ export const videoDelete = (id: string) => runMutation(VideoDeleteMutation, { id
 export const videoPosterFrame = (id: string, seconds: number) => runMutation(VideoPosterFrameMutation, { id, seconds });
 export const videoReprocess = (id: string) => runMutation(VideoReprocessMutation, { id });
 export const getCredits = async () => (await runQuery(CreditsQuery, {}))?.credits ?? [];
+/** The videos crediting someone outside FGV by name. */
 export const getCreditVideos = async (name: string) =>
   (await runQuery(CreditVideosQuery, { name }))?.creditVideos ?? [];
+/** The videos crediting a spexare. */
+export const getSpexareCreditVideos = async (spexareId: string) =>
+  (await runQuery(CreditVideosQuery, { spexareId }))?.creditVideos ?? [];
+/** A published spexare by the name Spexregister has for them; null when it does not name them. */
+export const getCreditSpexare = async (id: string) => (await runQuery(CreditSpexareQuery, { id }))?.creditSpexare ?? null;
+export const spexareSearch = async (q: string) => (await runQuery(SpexareSearchQuery, { q }))?.spexareSearch ?? [];
 export const creditsSet = (videoId: string, credits: CreditInput[]) =>
   runMutation(CreditsSetMutation, { videoId, credits });
 export const chaptersSet = (videoId: string, chapters: ChapterInput[]) =>

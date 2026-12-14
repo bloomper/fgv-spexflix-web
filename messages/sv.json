@@ -792,7 +792,7 @@
     "videos": "{count, plural, one {# film} other {# filmer}}",
     "all": "Alla medverkande",
     "nothing": "Namnet finns inte i någon film.",
-    "editText": "Namn och vad var och en gör eller spelar, i den ordning de visas på filmens sida.",
+    "editText": "Vem som är med och vad var och en gör eller spelar, i den ordning de visas på filmens sida. Välj spexare ur Spexregistret, så att de alltid står med samma namn; skriv namnet för den som inte finns där.",
     "name": "Namn",
     "role": "Roll eller uppgift",
     "rolePlaceholder": "t.ex. Kleopatra eller Regi",
@@ -801,7 +801,13 @@
     "remove": "Ta bort {name}",
     "add": "Lägg till medverkande",
     "save": "Spara medverkande",
-    "saved": "De medverkande är sparade."
+    "saved": "De medverkande är sparade.",
+    "unnamedSpexare": "Okänd spexare",
+    "inSpexregister": "Visa i Spexregistret",
+    "searching": "Söker i Spexregistret…",
+    "fromSpexregister": "Spexare i Spexregistret",
+    "unlink": "Koppla bort {name} från Spexregistret",
+    "unnamedHelp": "Spexaren är inte publicerad i Spexregistret, eller så kan Spexregistret inte nås just nu. Kopplingen sparas som den är."
   },
   "Hero": {
     "featured": "Utvalt",
