@@ -8,6 +8,8 @@ const saveProgressAction = vi.hoisted(() => vi.fn());
 vi.mock("@/components/video/actions.server", () => ({ saveProgressAction }));
 vi.mock("@/utils/umami", () => ({ track: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+// The element gets the address itself: hls.js has no part in casting
+vi.mock("@/utils/hls", () => ({ playsHlsNatively: () => true }));
 
 const MASTER = "https://media.test/v/9/sig/1/3/master.m3u8";
 const SUBTITLES = [
@@ -177,7 +179,6 @@ describe("casting", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     resetCast();
-    vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("maybe");
     vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
     vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, width: 200 } as DOMRect);
@@ -362,7 +363,6 @@ describe("casting", () => {
 describe("the chapters menu", () => {
   beforeEach(() => {
     resetCast();
-    vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("maybe");
     vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
   });
 

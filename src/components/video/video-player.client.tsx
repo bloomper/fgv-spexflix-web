@@ -47,6 +47,7 @@ import { useVideoShortcuts, VideoShortcutsDialog } from "@/components/video/shor
 import { formatDuration } from "@/utils/duration";
 import { parseThumbnails, type Thumbnail, thumbnailAt } from "@/components/video/thumbnails";
 import { saveProgressAction } from "@/components/video/actions.server";
+import { playsHlsNatively } from "@/utils/hls";
 import { cn } from "@/utils/utils";
 import { track as trackEvent } from "@/utils/umami";
 import { useCast } from "@/components/video/cast.client";
@@ -114,8 +115,8 @@ function readSettings(): { volume: number; muted: boolean } {
 }
 
 /**
- * Plays a video's HLS renditions with adaptive quality: natively in Safari, through hls.js elsewhere, with controls of
- * its own in the page's language: play, skipping, volume, a timeline with the chapters and, on hover, the timeline
+ * Plays a video's HLS renditions with adaptive quality: natively in Safari, through hls.js elsewhere (Chrome included,
+ * see {@link playsHlsNatively}), with controls of its own in the page's language: play, skipping, volume, a timeline with the chapters and, on hover, the timeline
  * thumbnails, subtitles, speed, quality (with hls.js), AirPlay (Safari), picture-in-picture and full screen. The
  * controls hide while playing when the pointer rests, and show on any movement, focus or pause. Keyboard shortcuts work
  * anywhere on the page. Progress is saved every 15 seconds and when pausing. Volume and mute are remembered
@@ -398,7 +399,7 @@ export function VideoPlayer({
 
     setFailed(false);
     element.addEventListener("timeupdate", progressed);
-    if (element.canPlayType("application/vnd.apple.mpegurl")) {
+    if (playsHlsNatively(element)) {
       playNatively();
     } else {
       void import("hls.js").then(({ default: HlsClass }) => {

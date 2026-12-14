@@ -76,6 +76,12 @@ const media = (container: HTMLElement) => container.querySelector("video") as HT
 const timeline = () => screen.getByRole("slider", { name: "timeline" });
 
 /** jsdom does not play media: move the clock and fire the event the browser would. */
+/** Safari: it plays HLS itself and has AirPlay, which is how the player tells it from Chrome. */
+const asSafari = () => {
+  vi.stubGlobal("WebKitPlaybackTargetAvailabilityEvent", class {});
+  vi.mocked(HTMLMediaElement.prototype.canPlayType).mockReturnValue("maybe");
+};
+
 const playTo = (element: HTMLVideoElement, seconds: number) =>
   act(() => {
     element.currentTime = seconds;
@@ -183,7 +189,7 @@ describe("VideoPlayer", () => {
   });
 
   it("says when Safari cannot play the video", () => {
-    vi.mocked(HTMLMediaElement.prototype.canPlayType).mockReturnValue("maybe");
+    asSafari();
     const { container } = show();
 
     fireEvent.error(media(container));
@@ -191,7 +197,7 @@ describe("VideoPlayer", () => {
   });
 
   it("plays natively in Safari and starts at the given position", () => {
-    vi.mocked(HTMLMediaElement.prototype.canPlayType).mockReturnValue("maybe");
+    asSafari();
     const { container } = show({ startAt: 45 });
     const element = media(container);
 
@@ -199,6 +205,15 @@ describe("VideoPlayer", () => {
     fireEvent.loadedMetadata(element);
     expect(element.currentTime).toBe(45);
     expect(hls.instances).toHaveLength(0);
+  });
+
+  it("plays through hls.js in Chrome, although Chrome says it can play HLS itself", async () => {
+    vi.mocked(HTMLMediaElement.prototype.canPlayType).mockReturnValue("maybe");
+    const { container } = show();
+
+    await waitFor(() => expect(hls.instances).toHaveLength(1));
+    expect(hls.instances[0].loadSource).toHaveBeenCalledWith(MASTER);
+    expect(media(container).getAttribute("src")).toBeNull();
   });
 
   it("falls back to the plain address when hls.js is not supported either", async () => {
