@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LinkTabs } from "@/components/link-tabs";
+import { LinkTabs } from "@bloomper/fgv-web-ui/shell/link-tabs";
 import { VideoGrid } from "@/components/video/video-grid";
 import { getTop } from "@/lib/video/video.server";
 import type { TopBy } from "@/gql/graphql";
@@ -10,6 +10,7 @@ import { withPolicyPage } from "@/utils/route.server";
 import { cn } from "@/utils/utils";
 import { DataEmpty } from "@bloomper/fgv-web-ui/shell/data-empty";
 import { Page, PageHeader } from "@bloomper/fgv-web-ui/shell/page-header";
+import { chipVariants } from "@bloomper/fgv-web-ui/shell/chips";
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const BY: TopBy[] = ["RATED", "LIKED", "WATCHED"];
@@ -47,13 +48,7 @@ export default async function TopPage({
       }
       return `/top${search.size ? `?${search}` : ""}`;
     };
-    const chip = (active: boolean) =>
-      cn(
-        "rounded-full border px-2.5 py-0.5 text-xs",
-        active
-          ? "border-primary bg-primary/10 text-foreground"
-          : "text-muted-foreground hover:bg-accent hover:text-foreground"
-      );
+    const chip = (active: boolean) => chipVariants({ active });
     const videos = data?.topVideos ?? [];
     const counts = new Map(videos.map((video) => [video.id, video]));
 

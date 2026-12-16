@@ -68,7 +68,7 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
 
   if (videos.length === 0) {
     return (
-      <div className="space-y-4">
+      <div className="flex flex-1 flex-col gap-4">
         <DataEmpty
           title={t("none")}
           description={null}
