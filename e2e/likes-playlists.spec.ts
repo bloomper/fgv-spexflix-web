@@ -51,15 +51,15 @@ test.describe("Likes and the top list", () => {
   }) => {
     await loginAs("viewer");
     await page.goto("/videos?decade=1970");
-    await expect(page.getByRole("link", { name: "1975", exact: true })).toBeVisible();
+    await expect(page.getByRole("combobox", { name: "Årtionde" })).toContainText("1970-talet");
 
     await page.getByRole("combobox", { name: "Ordning" }).selectOption("TITLE");
     await expect(page).toHaveURL(/sort=TITLE/);
     await expect(page.getByRole("main").getByRole("listitem").first()).toContainText("Extranumret");
 
-    await page.getByRole("link", { name: "Gillade" }).click();
+    await page.getByRole("button", { name: "Gillade" }).click();
     await expect(page.getByText("Inga filmer matchar.")).toBeVisible();
-    await page.getByRole("link", { name: "Gillade" }).click();
+    await page.getByRole("button", { name: "Gillade" }).click();
 
     await page.goto(`/videos/${uuidOf(1)}`);
     await page.getByRole("button", { name: "Markera som sedd" }).click();

@@ -347,7 +347,19 @@
     "trashVideoText": "Filmen döljs överallt utom i papperskorgen och kan återställas därifrån.",
     "confirmTrash": "Lägga {title} i papperskorgen?",
     "toTrash": "Lägg i papperskorgen",
-    "trashed": "Lagt i papperskorgen"
+    "trashed": "Lagt i papperskorgen",
+    "videoCount": "{count, plural, one {# film} other {# filmer}}",
+    "filterVideos": "Filtrera filmer",
+    "searchVideos": "Sök film",
+    "category": "Spexkategori",
+    "allCategories": "Alla kategorier",
+    "allKinds": "Alla sorter",
+    "allYears": "Alla år",
+    "allStatuses": "Alla statusar",
+    "notReady": "Inte färdigbearbetad",
+    "resetFilters": "Rensa filtret",
+    "noVideos": "Inga filmer ännu.",
+    "noMatchingVideos": "Inga filmer matchar."
   },
   "Trash": {
     "title": "Papperskorgen",
@@ -376,7 +388,9 @@
     "confirmAll": "Publicera alla {count} opublicerade?",
     "confirmText": "De syns genast för alla med tillgång till Spexflix. Var och en kan avpubliceras igen på sin egen sida.",
     "publish": "Publicera",
-    "published": "{count, plural, one {# film publicerad} other {# filmer publicerade}}"
+    "published": "{count, plural, one {# film publicerad} other {# filmer publicerade}}",
+    "noneMatching": "Inga opublicerade filmer matchar.",
+    "publishMatching": "Publicera alla som matchar ({count})"
   },
   "Audit": {
     "title": "Ändringslogg",
@@ -449,9 +463,9 @@
   },
   "Videos": {
     "title": "Filmer",
-    "categories": "Spex",
-    "allCategories": "Alla",
-    "kinds": "Sorter",
+    "categories": "Spexkategori",
+    "allCategories": "Alla kategorier",
+    "kinds": "Sort",
     "allKinds": "Alla sorter",
     "years": "År",
     "allYears": "Alla år",
@@ -469,7 +483,11 @@
       "PUBLISHED": "Senast publicerat",
       "RATING": "Högst betyg",
       "LIKES": "Mest gillat"
-    }
+    },
+    "filters": "Filtrera filmer",
+    "decades": "Årtionde",
+    "allDecades": "Alla årtionden",
+    "resetFilters": "Rensa filtret"
   },
   "Video": {
     "status": {
@@ -566,7 +584,9 @@
       "RUNNING": "Pågår",
       "DONE": "Klar",
       "FAILED": "Misslyckades"
-    }
+    },
+    "filter": "Filtrera bearbetningen",
+    "none": "Ingenting har bearbetats ännu."
   },
   "AdminStorage": {
     "title": "Lagring",
@@ -700,7 +720,10 @@
       "mergeConfirm": "{count, plural, =0 {Slå ihop} one {Slå ihop med en samling} other {Slå ihop med # samlingar}}",
       "mergeDone": "{added, plural, one {# film lades till} other {# filmer lades till}}, {removed, plural, one {# samling togs bort} other {# samlingar togs bort}}",
       "videoCount": "{count, plural, one {# film} other {# filmer}}"
-    }
+    },
+    "filter": "Filtrera samlingar",
+    "search": "Sök samling eller film",
+    "noneMatching": "Inga samlingar matchar."
   },
   "SpexPicker": {
     "spex": "Spex",

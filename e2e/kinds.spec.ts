@@ -43,12 +43,14 @@ test.describe("Video kinds", () => {
     await loginAs("viewer");
     await page.goto("/videos");
 
-    const kinds = page.getByRole("navigation", { name: "Sorter" });
+    const kinds = page.getByRole("combobox", { name: "Sort", exact: true });
 
-    await kinds.getByRole("link", { name: "Trailer" }).click();
+    await kinds.click();
+    await page.getByRole("option", { name: "Trailer" }).click();
     await expect(page).toHaveURL(new RegExp(`kind=${uuidOf(903)}`));
     await expect(page.getByText("Inga filmer matchar.")).toBeVisible();
-    await kinds.getByRole("link", { name: "Föreställning" }).click();
+    await kinds.click();
+    await page.getByRole("option", { name: "Föreställning" }).click();
     await expect(page.getByRole("link", { name: /Nobel/ })).toBeVisible();
   });
 });

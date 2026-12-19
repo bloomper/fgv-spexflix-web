@@ -9,6 +9,7 @@ import { Send } from "lucide-react";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { Checkbox } from "@bloomper/fgv-web-ui/ui/checkbox";
 import { DataEmpty } from "@bloomper/fgv-web-ui/shell/data-empty";
+import { ServerPagination } from "@bloomper/fgv-web-ui/shell/server-pagination";
 import { useDialogs } from "@bloomper/fgv-web-ui/shell/dialogs";
 import { publishVideosAction } from "@/app/(app)/manage/actions.server";
 import { track } from "@/utils/umami";
@@ -17,9 +18,25 @@ export type BulkPublishItem = { id: string; title: string; detail?: string | nul
 
 /**
  * Unpublished videos that are ready, with checkboxes to publish the selected ones, or all of them, after a
- * confirmation; and how many unpublished ones are not ready yet, which cannot be published.
+ * confirmation. The selection spans the pages, but never reaches outside the filter. Also says how many unpublished ones are not ready yet, which cannot be published.
  */
-export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; notReady: number }) {
+export function BulkPublish({
+  videos,
+  notReady,
+  filtered = false,
+  page = 1,
+  pageSize = videos.length,
+  pages = 1,
+}: {
+  /** Every one that matches the filter, of all pages. */
+  videos: BulkPublishItem[];
+  notReady: number;
+  /** Whether `videos` are only some of those waiting; "all" then means all of these. */
+  filtered?: boolean;
+  page?: number;
+  pageSize?: number;
+  pages?: number;
+}) {
   const t = useTranslations("BulkPublish");
   const { confirm } = useDialogs();
   const router = useRouter();
@@ -27,6 +44,7 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
   const [selected, setSelected] = useState<Set<string>>(new Set());
   // Only what is still listed counts: a refresh leaves out what was published
   const chosen = videos.filter((video) => selected.has(video.id)).map((video) => video.id);
+  const shown = videos.slice((page - 1) * pageSize, page * pageSize);
   const allSelected = videos.length > 0 && chosen.length === videos.length;
 
   const run = async (ids: string[] | null, question: string) => {
@@ -70,7 +88,7 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
     return (
       <div className="flex flex-1 flex-col gap-4">
         <DataEmpty
-          title={t("none")}
+          title={filtered ? t("noneMatching") : t("none")}
           description={null}
         />
         {waiting}
@@ -94,13 +112,20 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
         <Button
           size="sm"
           disabled={pending}
-          onClick={() => run(null, t("confirmAll", { count: videos.length }))}
+          onClick={() =>
+            filtered
+              ? run(
+                  videos.map((video) => video.id),
+                  t("confirmSelected", { count: videos.length })
+                )
+              : run(null, t("confirmAll", { count: videos.length }))
+          }
         >
-          <Send aria-hidden /> {t("publishAll", { count: videos.length })}
+          <Send aria-hidden /> {t(filtered ? "publishMatching" : "publishAll", { count: videos.length })}
         </Button>
       </div>
       {waiting}
-      <ul className="divide-border border-border bg-card max-h-[36rem] divide-y overflow-y-auto rounded-lg border text-sm">
+      <ul className="divide-border border-border bg-card divide-y rounded-lg border text-sm">
         <li className="flex items-center gap-3 px-3 py-2">
           <label className="text-muted-foreground flex items-center gap-2">
             <Checkbox
@@ -111,7 +136,7 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
             {t("selectAll")}
           </label>
         </li>
-        {videos.map((video) => (
+        {shown.map((video) => (
           <li
             key={video.id}
             className="flex flex-wrap items-center gap-3 px-3 py-2"
@@ -142,6 +167,11 @@ export function BulkPublish({ videos, notReady }: { videos: BulkPublishItem[]; n
           </li>
         ))}
       </ul>
+      <ServerPagination
+        page={page}
+        pageSize={pageSize}
+        pages={pages}
+      />
     </section>
   );
 }

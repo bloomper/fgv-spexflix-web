@@ -7,7 +7,11 @@ const publishVideosAction = vi.hoisted(() => vi.fn());
 const refresh = vi.hoisted(() => vi.fn());
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh }),
+  usePathname: () => "/manage/publish",
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("next/link", () => ({
   default: ({ children, href, className }: { children?: ReactNode; href: string; className?: string }) => (
     <a
@@ -75,6 +79,27 @@ describe("BulkPublish", () => {
     await userEvent.click(screen.getByRole("button", { name: 'publishAll:{"count":3}' }));
     await confirm();
     await waitFor(() => expect(publishVideosAction).toHaveBeenCalledWith(null));
+  });
+
+  it("publishes only what matches while filtered, from every page", async () => {
+    render(
+      <DialogsProvider>
+        <BulkPublish
+          videos={VIDEOS}
+          notReady={0}
+          filtered
+          page={2}
+          pageSize={2}
+          pages={2}
+        />
+      </DialogsProvider>
+    );
+
+    expect(screen.getByRole("link", { name: "Nobel" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Cleopatra" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: 'publishMatching:{"count":3}' }));
+    await confirm();
+    await waitFor(() => expect(publishVideosAction).toHaveBeenCalledWith(["v1", "v2", "v3"]));
   });
 
   it("shows the server's message when publishing fails", async () => {
