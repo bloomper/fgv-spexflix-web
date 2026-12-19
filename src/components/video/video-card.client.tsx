@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Info, Play, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { Badge } from "@bloomper/fgv-web-ui/ui/badge";
 import { PosterImage } from "@/components/video/poster-image.client";
 import { AverageRating } from "@/components/rating.client";
 import { watchListAction } from "@/components/video/actions.server";
@@ -39,6 +40,7 @@ export function VideoCard({
   label?: ReactNode;
 }) {
   const t = useTranslations("Card");
+  const tv = useTranslations("Video");
   const locale = useLocale();
   const [expanded, setExpanded] = useState(false);
   const [listed, setListed] = useServerState(video.inWatchList ?? false);
@@ -116,6 +118,14 @@ export function VideoCard({
             title={video.title}
             className="w-full"
           />
+          {video.spex?.[0]?.revival && (
+            <Badge
+              variant="secondary"
+              className={cn("absolute top-1.5 right-1.5 shadow-sm", action && "right-11")}
+            >
+              {tv("revival")}
+            </Badge>
+          )}
           {duration > 0 && (
             <span className="absolute right-1.5 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-xs text-white tabular-nums transition-opacity group-focus-within/card:opacity-0 group-hover/card:opacity-0 group-data-expanded/card:opacity-0">
               {formatDuration(duration)}

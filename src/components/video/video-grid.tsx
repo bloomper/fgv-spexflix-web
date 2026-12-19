@@ -6,6 +6,7 @@ import { Heart } from "lucide-react";
 import { PosterImage } from "@/components/video/poster-image.client";
 import { AverageRating } from "@/components/rating.client";
 import { formatDuration } from "@/utils/duration";
+import { cn } from "@/utils/utils";
 import { type KindName, kindName } from "@/utils/format";
 
 export type VideoSummary = {
@@ -80,6 +81,14 @@ export function VideoGrid({
                   title={video.title}
                   className="w-full transition-transform group-hover:scale-[1.02]"
                 />
+                {video.spex?.[0]?.revival && (
+                  <Badge
+                    variant="secondary"
+                    className={cn("absolute top-2 right-2 shadow-sm", action && "right-12")}
+                  >
+                    {t("revival")}
+                  </Badge>
+                )}
                 {duration > 0 && (
                   <span className="absolute right-2 bottom-2 rounded bg-black/75 px-1.5 py-0.5 text-xs text-white tabular-nums">
                     {formatDuration(duration)}
@@ -119,7 +128,6 @@ export function VideoGrid({
                 </div>
                 {label?.(video) && <div className="text-muted-foreground text-xs">{label(video)}</div>}
                 <div className="flex flex-wrap gap-1 pt-0.5">
-                  {video.spex?.[0]?.revival && <Badge variant="secondary">{t("revival")}</Badge>}
                   {video.published === false && <Badge variant="outline">{t("unpublished")}</Badge>}
                   {video.status && video.status !== "READY" && (
                     <Badge variant={video.status === "FAILED" ? "destructive" : "secondary"}>

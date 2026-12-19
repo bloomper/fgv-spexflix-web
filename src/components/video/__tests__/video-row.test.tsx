@@ -171,11 +171,22 @@ describe("VideoRow", () => {
     const list = screen.getByRole("list", { name: "Nytt" });
     const scrollBy = vi.fn();
 
+    const back = screen.getByRole("button", { name: /scrollBack/ });
+    const forward = screen.getByRole("button", { name: /scrollForward/ });
+
     Object.assign(list, { scrollBy });
-    Object.defineProperty(list, "clientWidth", { value: 1000 });
-    fireEvent.click(screen.getByRole("button", { name: /scrollForward/ }));
+    Object.defineProperty(list, "clientWidth", { value: 1000, configurable: true });
+    Object.defineProperty(list, "scrollWidth", { value: 1500, configurable: true });
+    fireEvent.scroll(list);
+    expect(back).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(back);
+    expect(scrollBy).not.toHaveBeenCalled();
+    fireEvent.click(forward);
     expect(scrollBy).toHaveBeenLastCalledWith({ left: 850, behavior: "smooth" });
-    fireEvent.click(screen.getByRole("button", { name: /scrollBack/ }));
+    list.scrollLeft = 500;
+    fireEvent.scroll(list);
+    expect(forward).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(back);
     expect(scrollBy).toHaveBeenLastCalledWith({ left: -850, behavior: "smooth" });
   });
 

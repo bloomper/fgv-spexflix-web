@@ -347,7 +347,19 @@
     "trashVideoText": "The video is hidden everywhere except the trash, and can be restored from there.",
     "confirmTrash": "Move {title} to the trash?",
     "toTrash": "Move to trash",
-    "trashed": "Moved to the trash"
+    "trashed": "Moved to the trash",
+    "videoCount": "{count, plural, one {# video} other {# videos}}",
+    "filterVideos": "Filter videos",
+    "searchVideos": "Search videos",
+    "category": "Spex category",
+    "allCategories": "All categories",
+    "allKinds": "All kinds",
+    "allYears": "All years",
+    "allStatuses": "All statuses",
+    "notReady": "Not processed yet",
+    "resetFilters": "Clear the filter",
+    "noVideos": "No videos yet.",
+    "noMatchingVideos": "No videos match."
   },
   "Trash": {
     "title": "Trash",
@@ -376,7 +388,9 @@
     "confirmAll": "Publish all {count} unpublished?",
     "confirmText": "They become visible to everyone with access to Spexflix at once. Each can be unpublished again on its own page.",
     "publish": "Publish",
-    "published": "{count, plural, one {# video published} other {# videos published}}"
+    "published": "{count, plural, one {# video published} other {# videos published}}",
+    "noneMatching": "No unpublished videos match.",
+    "publishMatching": "Publish all matching ({count})"
   },
   "Audit": {
     "title": "Change log",
@@ -449,9 +463,9 @@
   },
   "Videos": {
     "title": "Videos",
-    "categories": "Spex",
-    "allCategories": "All",
-    "kinds": "Kinds",
+    "categories": "Spex category",
+    "allCategories": "All categories",
+    "kinds": "Kind",
     "allKinds": "All kinds",
     "years": "Years",
     "allYears": "All years",
@@ -469,7 +483,11 @@
       "PUBLISHED": "Recently published",
       "RATING": "Highest rated",
       "LIKES": "Most liked"
-    }
+    },
+    "filters": "Filter videos",
+    "decades": "Decade",
+    "allDecades": "All decades",
+    "resetFilters": "Clear the filter"
   },
   "Video": {
     "status": {
@@ -566,7 +584,9 @@
       "RUNNING": "Running",
       "DONE": "Done",
       "FAILED": "Failed"
-    }
+    },
+    "filter": "Filter the processing",
+    "none": "Nothing has been processed yet."
   },
   "AdminStorage": {
     "title": "Storage",
@@ -700,7 +720,10 @@
       "mergeConfirm": "{count, plural, =0 {Merge} one {Merge one collection} other {Merge # collections}}",
       "mergeDone": "{added, plural, one {# video added} other {# videos added}}, {removed, plural, one {# collection removed} other {# collections removed}}",
       "videoCount": "{count, plural, one {# video} other {# videos}}"
-    }
+    },
+    "filter": "Filter collections",
+    "search": "Search collections or videos",
+    "noneMatching": "No collections match."
   },
   "SpexPicker": {
     "spex": "Spex",
