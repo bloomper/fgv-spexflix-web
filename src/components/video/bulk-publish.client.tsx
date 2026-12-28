@@ -12,7 +12,7 @@ import { DataEmpty } from "@bloomper/fgv-web-ui/shell/data-empty";
 import { ServerPagination } from "@bloomper/fgv-web-ui/shell/server-pagination";
 import { useDialogs } from "@bloomper/fgv-web-ui/shell/dialogs";
 import { publishVideosAction } from "@/app/(app)/manage/actions.server";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type BulkPublishItem = { id: string; title: string; detail?: string | null };
 

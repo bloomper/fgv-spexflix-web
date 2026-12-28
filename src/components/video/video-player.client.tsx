@@ -48,8 +48,8 @@ import { formatDuration } from "@/utils/duration";
 import { parseThumbnails, type Thumbnail, thumbnailAt } from "@/components/video/thumbnails";
 import { saveProgressAction } from "@/components/video/actions.server";
 import { playsHlsNatively } from "@/utils/hls";
-import { cn } from "@/utils/utils";
-import { track as trackEvent } from "@/utils/umami";
+import { cn } from "@bloomper/fgv-web-ui/utils";
+import { track as trackEvent } from "@bloomper/fgv-web-ui/shell/track";
 import { useCast } from "@/components/video/cast.client";
 
 export type PlayerChapter = { startSeconds: number; title: string };

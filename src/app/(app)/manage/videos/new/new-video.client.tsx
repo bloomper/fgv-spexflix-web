@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { type KindOption, VideoForm } from "@/components/video/video-form.client";
 import { createVideoAction } from "@/app/(app)/manage/actions.server";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * The form for a new video. Cache Components keep the page mounted after leaving it, so the form starts over once a

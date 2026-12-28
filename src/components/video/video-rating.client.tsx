@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { AverageRating, RatingInput } from "@/components/rating.client";
 import { rateVideoAction } from "@/components/video/actions.server";
-import { track } from "@/utils/umami";
-import { useServerState } from "@/hooks/use-server-state.client";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
+import { useServerState } from "@bloomper/fgv-web-ui/hooks/use-server-state";
 
 /**
  * The user's rating of a video, changed at once and taken back when it cannot be saved, and everyone's average.

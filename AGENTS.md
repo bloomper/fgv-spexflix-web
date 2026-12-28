@@ -35,7 +35,7 @@ from the media server (nginx, `spexflix-media`) through signed addresses. Stack 
 - Cache Components is on. `(app)/layout.tsx` keeps `export const instant = false`. The root layout's metadata stays
   static.
 - Cache Components keeps visited pages alive, so a client component that copies a server prop into state (an
-  optimistic toggle or rating) uses `useServerState` (`src/hooks/use-server-state.client.ts`), never `useState(prop)`,
+  optimistic toggle or rating) uses `useServerState` (`@bloomper/fgv-web-ui/hooks/use-server-state`), never `useState(prop)`,
   which would show the old value when the page is shown again. Don't revalidate the video page being watched for such
   a change: each render signs a new playback address and the player starts over.
 - Locale is a cookie (`sv` default); messages in `messages/{sv,en}.json`. The theme is dark by default.
@@ -70,6 +70,11 @@ The theme, the shadcn components and the application shell come from `@bloomper/
 - The shell's texts live in the package under `FgvUi`; `withFgvMessages` adds them wherever messages are loaded
   (`src/i18n/request.ts`, `src/app/layout.tsx`, `changeLocale` in `src/app/provider.client.tsx`), and
   `FgvShellProvider` there hands the shell `changeLocale` and Umami's `track`.
+- What every application does alike is the package's too, never a local copy: `AppProvider` (wrapped in
+  `src/app/provider.client.tsx`), `NavUser`, `LogoutButton`, the About, Support and error pages, `FormValidation`,
+  `DatePicker`, `FileInput`, `SubmitButton`, `PeriodFilter`, `ChangeLog` (bound to this application's log in
+  `src/components/audit/change-log.tsx`), `RunJobButton`, and in `server/` Umami, Gravatar and the login-error
+  route. The package's README lists them. Roles, sessions and the GraphQL client are the application's own.
 - Installing needs a token, even locally: `.npmrc` reads `NODE_AUTH_TOKEN` (a token with `read:packages`). CI uses
   `GITHUB_TOKEN`, and the image build gets it as the `npm_token` build secret.
 - Vitest inlines the package (`server.deps.inline`) so the mocks in the setup file reach it.
@@ -190,15 +195,15 @@ favicons (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) are its switcher 
 
 ## Consent and visitor statistics
 
-The cookie banner is c15t (`src/components/consent-manager.client.tsx`) in offline mode with only the `necessary`
+The cookie banner is c15t (`@bloomper/fgv-web-ui/shell/consent-manager`) in offline mode with only the `necessary`
 category, as in `fgv-revival-web`: the application sets only strictly necessary cookies, and Umami sets none.
 
 Umami, self-hosted in `fgv-infra-deploy`, is reached server-side at `UMAMI_URL`. Browsers never talk to it:
 `src/app/stats/` serves the tracker as `/stats/script.js` and forwards `/stats/api/send` with the browser's IP and
-user agent. `src/components/umami.tsx` renders nothing unless `UMAMI_URL` and `UMAMI_WEBSITE_ID` are both set, and
+user agent. `@bloomper/fgv-web-ui/server/umami` renders nothing unless `UMAMI_URL` and `UMAMI_WEBSITE_ID` are both set, and
 drops query strings.
 
-Custom events go through `track()` (`src/utils/umami.ts`; import it as `trackEvent` where `track` is a variable), a
+Custom events go through `track()` (`@bloomper/fgv-web-ui/shell/track`; import it as `trackEvent` where `track` is a variable), a
 no-op when the tracker isn't loaded. Event data is enum values, counts and booleans only — never names, emails, ids or
 typed text. Events: `video-create` (`defaultKind`), `video-rate` (`rating`), `video-upload` (`replaced`),
 `video-publish` (`published`), `videos-publish` (`count`, `all`), `video-play` (once per page),

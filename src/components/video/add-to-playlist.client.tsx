@@ -17,7 +17,7 @@ import {
 } from "@bloomper/fgv-web-ui/ui/dropdown-menu";
 import { addToPlaylistAction, createPlaylistAction } from "@/components/video/actions.server";
 import { useDialogs } from "@bloomper/fgv-web-ui/shell/dialogs";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type OwnPlaylist = { id: string; name: string };
 

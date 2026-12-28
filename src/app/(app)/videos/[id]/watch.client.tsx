@@ -12,9 +12,9 @@ import { type PlayerHandle, VideoPlayer } from "@/components/video/video-player.
 import { likeVideoAction, playbackAction, setWatchedAction, watchListAction } from "@/components/video/actions.server";
 import { AddToPlaylistMenu, type OwnPlaylist } from "@/components/video/add-to-playlist.client";
 import { formatDuration } from "@/utils/duration";
-import { cn } from "@/utils/utils";
-import { useServerState } from "@/hooks/use-server-state.client";
-import { track } from "@/utils/umami";
+import { cn } from "@bloomper/fgv-web-ui/utils";
+import { useServerState } from "@bloomper/fgv-web-ui/hooks/use-server-state";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 type Chapter = {
   startSeconds: number;

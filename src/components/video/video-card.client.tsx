@@ -10,12 +10,12 @@ import { PosterImage } from "@/components/video/poster-image.client";
 import { AverageRating } from "@/components/rating.client";
 import { watchListAction } from "@/components/video/actions.server";
 import type { VideoSummary } from "@/components/video/video-grid";
-import { useServerState } from "@/hooks/use-server-state.client";
+import { useServerState } from "@bloomper/fgv-web-ui/hooks/use-server-state";
 import { formatDuration } from "@/utils/duration";
 import { kindName } from "@/utils/format";
 import { watchedFraction } from "@/utils/rows";
-import { track } from "@/utils/umami";
-import { cn } from "@/utils/utils";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /** How long a finger rests on a card before it grows, as a hover would. */
 const LONG_PRESS = 500;
