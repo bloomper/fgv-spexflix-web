@@ -37,7 +37,7 @@ vi.mock("@/components/video/poster-image.client", () => ({
 }));
 vi.mock("@/components/video/actions.server", () => actions);
 vi.mock("sonner", () => ({ toast }));
-vi.mock("@/utils/umami", () => ({ track }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track }));
 
 const KIND = { id: "k1", nameSv: "Föreställning", nameEn: "Show" };
 const NOBEL = {

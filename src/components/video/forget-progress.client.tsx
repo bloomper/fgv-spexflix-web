@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { X } from "lucide-react";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { setWatchedAction } from "@/components/video/actions.server";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Takes a video off "continue watching" by forgetting where the user was in it.

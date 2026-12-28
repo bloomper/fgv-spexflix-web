@@ -27,7 +27,8 @@ test.describe("The application shell", () => {
 
     // The newest show is featured at the top, over the rows
     await expect(page.getByRole("heading", { level: 1, name: "Nobel" })).toBeVisible();
-    await expect(page.getByText("Hej Tina Tittare!")).toBeVisible();
+    // By its role, which skips the hidden copy React keeps for a moment while the page streams in
+    await expect(page.getByRole("region", { name: "Välkommen" })).toContainText("Hej Tina Tittare!");
     await expect(page.getByRole("link", { name: /Nobel/ }).first()).toBeVisible();
     await expect(page.getByText("Opublicerad film")).toHaveCount(0);
   });

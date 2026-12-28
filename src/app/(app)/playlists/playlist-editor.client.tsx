@@ -23,7 +23,7 @@ import {
 } from "@/components/video/actions.server";
 import { useDialogs } from "@bloomper/fgv-web-ui/shell/dialogs";
 import { formatDuration } from "@/utils/duration";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 export type PlaylistRow = {
   id: string;

@@ -11,7 +11,7 @@ const track = vi.hoisted(() => vi.fn());
 vi.mock("@/components/video/actions.server", () => actions);
 vi.mock("@bloomper/fgv-web-ui/shell/dialogs", () => ({ useDialogs: () => dialogs }));
 vi.mock("sonner", () => ({ toast }));
-vi.mock("@/utils/umami", () => ({ track }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track }));
 
 const PLAYLISTS = [{ id: "p1", name: "Bästa numren" }];
 

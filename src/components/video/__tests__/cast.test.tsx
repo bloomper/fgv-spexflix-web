@@ -6,7 +6,7 @@ import { CAST_SENDER_URL, loadCast, resetCast } from "@/components/video/cast.cl
 const saveProgressAction = vi.hoisted(() => vi.fn());
 
 vi.mock("@/components/video/actions.server", () => ({ saveProgressAction }));
-vi.mock("@/utils/umami", () => ({ track: vi.fn() }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 // The element gets the address itself: hls.js has no part in casting
 vi.mock("@/utils/hls", () => ({ playsHlsNatively: () => true }));

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Film } from "lucide-react";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /**
  * A video's poster from {@code /api/poster/[id]}; a film icon when it has none.

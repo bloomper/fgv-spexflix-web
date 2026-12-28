@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { PosterImage } from "@/components/video/poster-image.client";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 
 /**
  * A full-width backdrop: a video's poster or still, darkened towards the page so that text on it can be read, with
@@ -28,16 +28,16 @@ export function Backdrop({
         <PosterImage
           videoId={videoId}
           title=""
-          className="absolute inset-0 -z-10 h-full w-full"
+          className="fgv-page-hero absolute inset-0 -z-10 h-full w-full"
         />
       )}
       <div
         aria-hidden
-        className="from-background via-background/70 absolute inset-0 -z-10 bg-gradient-to-r to-transparent"
+        className="fgv-page-hero from-background via-background/70 absolute inset-0 -z-10 bg-gradient-to-r to-transparent"
       />
       <div
         aria-hidden
-        className="from-background to-background/30 absolute inset-0 -z-10 bg-gradient-to-t via-transparent"
+        className="fgv-page-hero from-background to-background/30 absolute inset-0 -z-10 bg-gradient-to-t via-transparent"
       />
       <div
         className="w-full max-w-3xl space-y-3 px-4 pt-24 pb-6 md:px-10 md:pb-10"

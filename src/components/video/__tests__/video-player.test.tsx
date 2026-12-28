@@ -21,7 +21,7 @@ const hls = vi.hoisted(() => ({
 }));
 
 vi.mock("@/components/video/actions.server", () => ({ saveProgressAction }));
-vi.mock("@/utils/umami", () => ({ track: trackEvent }));
+vi.mock("@bloomper/fgv-web-ui/shell/track", () => ({ track: trackEvent }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("hls.js", () => {
   class FakeHls {

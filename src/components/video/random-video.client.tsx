@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Shuffle } from "lucide-react";
 import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { randomVideoAction } from "@/components/video/actions.server";
-import { track } from "@/utils/umami";
+import { track } from "@bloomper/fgv-web-ui/shell/track";
 
 /**
  * Opens a video at random, like Spexify's random radio, and starts it.

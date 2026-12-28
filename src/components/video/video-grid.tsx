@@ -6,7 +6,7 @@ import { Heart } from "lucide-react";
 import { PosterImage } from "@/components/video/poster-image.client";
 import { AverageRating } from "@/components/rating.client";
 import { formatDuration } from "@/utils/duration";
-import { cn } from "@/utils/utils";
+import { cn } from "@bloomper/fgv-web-ui/utils";
 import { type KindName, kindName } from "@/utils/format";
 
 export type VideoSummary = {
