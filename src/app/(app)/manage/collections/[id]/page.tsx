@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { RecordHistory } from "@/components/audit/change-log";
 import { getCollection, getCollections, getVideos } from "@/lib/video/video.server";
-import { isAdmin } from "@/utils/auth";
 import { Policies } from "@/utils/policy.server";
 import { withPolicyPage } from "@/utils/route.server";
 import { auditLink } from "../../audit/links";
@@ -14,7 +13,7 @@ import { Page, PageHeader } from "@bloomper/fgv-web-ui/shell/page-header";
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function EditCollectionPage({ params }: { params: Promise<{ id: string }> }) {
-  return withPolicyPage(Policies.editor.requireEditor, async (authz) => {
+  return withPolicyPage(Policies.editor.requireEditor, async () => {
     const { id } = await params;
 
     if (!ID.test(id)) {
@@ -52,7 +51,6 @@ export default async function EditCollectionPage({ params }: { params: Promise<{
             videoIds: collection.videos.map((video) => video.id),
           }}
           videos={data?.videos ?? []}
-          canDelete={isAdmin(authz.roles)}
         />
         <RestructureCollection
           collectionId={collection.id}

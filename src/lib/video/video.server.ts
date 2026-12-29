@@ -38,6 +38,7 @@ const HomeQuery = graphql(`
         watchList { ...VideoCardFields }
         highestRated(limit: 20) { ...VideoCardFields myRating }
         recentVideos(limit: 20) { ...VideoCardFields }
+        thisDayVideos { ...VideoCardFields }
         topVideos(by: RATED, limit: 20) { ...VideoCardFields }
         likedVideos { ...VideoCardFields }
         videoKinds { ...KindFields }
@@ -121,6 +122,11 @@ const WatchListQuery = graphql(`
 const LikedQuery = graphql(`
     query Liked {
         likedVideos { ...VideoCardFields }
+    }
+`);
+const RecentlyWatchedQuery = graphql(`
+    query RecentlyWatched {
+        recentlyWatched { ...VideoCardFields lastWatchedAt }
     }
 `);
 const TopQuery = graphql(`
@@ -252,7 +258,7 @@ const CollectionUpdateMutation = graphql(
 );
 const CollectionsMergeMutation = graphql(`
     mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {
-        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }
+        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }
     }
 `);
 const CollectionSplitMutation = graphql(`
@@ -260,6 +266,10 @@ const CollectionSplitMutation = graphql(`
         collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }
     }
 `);
+const CollectionTrashMutation = graphql(`mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }`);
+const CollectionRestoreMutation = graphql(
+  `mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }`
+);
 const CollectionDeleteMutation = graphql(`mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }`);
 
 export const getMe = () => runQuery(MeQuery, {});
@@ -328,6 +338,7 @@ export const watchListRemove = (videoId: string) => runMutation(WatchListRemoveM
 export const progressClear = (videoId: string) => runMutation(ProgressClearMutation, { videoId });
 export const videoMarkWatched = (videoId: string) => runMutation(VideoMarkWatchedMutation, { videoId });
 export const getLiked = async () => (await runQuery(LikedQuery, {}))?.likedVideos ?? [];
+export const getRecentlyWatched = async () => (await runQuery(RecentlyWatchedQuery, {}))?.recentlyWatched ?? [];
 export const getTop = (by: TopBy, filter: VideoFilter, limit = 50) => runQuery(TopQuery, { by, filter, limit });
 export const getPlaylists = async () => (await runQuery(PlaylistsQuery, {}))?.playlists ?? [];
 export const getPlaylist = async (id: string) => (await runQuery(PlaylistQuery, { id }))?.playlist ?? null;
@@ -361,6 +372,8 @@ export const collectionsMerge = (targetId: string, sourceIds: string[]) =>
   runMutation(CollectionsMergeMutation, { targetId, sourceIds });
 export const collectionSplit = (id: string, videoIds: string[], title: string) =>
   runMutation(CollectionSplitMutation, { id, videoIds, title });
+export const collectionTrash = (id: string) => runMutation(CollectionTrashMutation, { id });
+export const collectionRestore = (id: string) => runMutation(CollectionRestoreMutation, { id });
 export const collectionDelete = (id: string) => runMutation(CollectionDeleteMutation, { id });
 
 /**

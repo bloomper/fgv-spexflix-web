@@ -13,6 +13,17 @@ test.describe("Administration", () => {
     await expect(page.getByText("Ledigt", { exact: true })).toBeVisible();
   });
 
+  test("lists who has used Spexflix and when they were last seen", async ({ page }) => {
+    const sidebar = page.locator('[data-slot="sidebar"]:visible');
+
+    await sidebar.getByRole("button", { name: "Administration", exact: true }).click();
+    await sidebar.getByRole("link", { name: "Användare" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Användare" })).toBeVisible();
+    await expect(page.getByRole("row", { name: /Tina Tittare/ })).toContainText("2026-10-30 11:00");
+    // Without a display name, the username stands in for it
+    await expect(page.getByRole("row", { name: /gammal@example\.org/ })).toContainText("2025-01-15 11:00");
+  });
+
   test("changes the settings, and the welcome text is shown on the start page", async ({ page }) => {
     await page.goto("/admin/settings");
     await page.getByLabel("Välkomsttext (svenska)").fill("Välkommen till spexens filmer!");
@@ -34,9 +45,9 @@ test.describe("Administration", () => {
 
   test("is not for editors", async ({ page, loginAs }) => {
     await loginAs("editor");
-    for (const path of ["/admin/storage", "/admin/settings"]) {
+    for (const path of ["/admin/storage", "/admin/users", "/admin/settings"]) {
       await page.goto(path);
-      await expect(page.getByRole("heading", { level: 1, name: /Lagring|Inställningar/ })).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1, name: /Lagring|Användare|Inställningar/ })).toHaveCount(0);
     }
   });
 });

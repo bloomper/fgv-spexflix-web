@@ -202,6 +202,7 @@
     "auditLog": "Change log",
     "admin": "Administration",
     "adminStorage": "Storage",
+    "adminUsers": "Users",
     "adminMaintenance": "Maintenance",
     "adminSettings": "Settings",
     "adminKinds": "Video kinds",
@@ -210,6 +211,7 @@
     "manageCollections": "Collections",
     "publish": "Publish",
     "liked": "Liked",
+    "recent": "Recently watched",
     "playlists": "Playlists",
     "top": "Top list"
   },
@@ -221,6 +223,8 @@
     "continueWatching": "Continue watching",
     "recent": "Recently published",
     "allVideos": "All videos",
+    "thisDay": "This day",
+    "premiered": "Premiered {year}",
     "empty": "No videos are published yet.",
     "highestRated": "Highest rated by you",
     "forget": "Remove {title} from Continue watching",
@@ -332,13 +336,17 @@
   },
   "Trash": {
     "title": "Trash",
-    "text": "Videos in the trash are hidden from everyone. Restore them here; an admin can delete them for good.",
-    "textAdmin": "Videos in the trash are hidden from everyone. Deleting removes the files for good.",
+    "text": "Videos and collections in the trash are hidden from everyone. Restore them here; an admin can delete them for good.",
+    "textAdmin": "Videos and collections in the trash are hidden from everyone. Deleting a video removes its files for good; the videos of a collection stay.",
     "empty": "The trash is empty.",
+    "videos": "Videos",
+    "collections": "Collections",
+    "videoCount": "{count, plural, one {# video} other {# videos}}",
     "trashedAt": "in the trash since {date}",
     "restore": "Restore",
     "delete": "Delete",
     "confirmDelete": "Delete {title} and its files for good?",
+    "confirmDeleteCollection": "Delete the collection {title} for good? Its videos stay.",
     "emptyTrash": "Empty the trash",
     "confirmEmpty": "Delete everything in the trash and its files for good?"
   },
@@ -394,9 +402,9 @@
     "keepOriginalsText": "As the archive copy. Without them videos cannot be processed again.",
     "save": "Save",
     "saved": "Saved",
-    "featured": "Featured video on the start page",
+    "featured": "Featured video on the home page",
     "featuredNewest": "The newest show",
-    "featuredText": "Shown large at the top of the start page while it is published. Otherwise the newest video of the default kind is shown.",
+    "featuredText": "Shown large at the top of the home page while it is published. Otherwise the newest video of the default kind is shown.",
     "casting": "Cast to TV",
     "castingText": "Let viewers play videos on a Chromecast in Chrome, Edge and Android."
   },
@@ -421,7 +429,8 @@
       "TITLE": "Title",
       "PUBLISHED": "Recently published",
       "RATING": "Highest rated",
-      "LIKES": "Most liked"
+      "LIKES": "Most liked",
+      "WATCHED": "Most watched"
     },
     "filters": "Filter videos",
     "decades": "Decade",
@@ -535,6 +544,13 @@
     "renditions": "Quality levels",
     "free": "Free"
   },
+  "AdminUsers": {
+    "title": "Users",
+    "text": "Everyone who has used Spexflix. Access is granted and removed in Keycloak.",
+    "none": "Nobody has used Spexflix yet.",
+    "user": "User",
+    "lastSeen": "Last seen"
+  },
   "AdminMaintenance": {
     "title": "Maintenance",
     "text": "The jobs the server runs on a schedule, in Swedish time. You can also start one now.",
@@ -625,9 +641,11 @@
     "create": "Create",
     "saved": "The collection was saved.",
     "view": "Show the collection",
-    "delete": "Delete the collection",
-    "confirmDelete": "Delete the collection?",
-    "confirmDeleteText": "The videos stay.",
+    "trash": "Move the collection to the trash",
+    "trashText": "The collection is hidden everywhere except the trash, and can be restored from there. The videos stay.",
+    "confirmTrash": "Move the collection {title} to the trash?",
+    "toTrash": "Move to trash",
+    "trashed": "Moved to the trash",
     "restructure": {
       "title": "Merge and split",
       "text": "For what an import grouped wrongly: the parts of one show that arrived as several collections, or two shows in one. The videos are not changed.",
@@ -640,10 +658,10 @@
       "splitAll": "At least one video must stay in the collection.",
       "splitConfirm": "{count, plural, =0 {Split} one {Move # video} other {Move # videos}}",
       "splitDone": "{count, plural, one {# video was moved} other {# videos were moved}} to the new collection",
-      "mergeText": "The videos of the chosen collections are added at the end of this one, in their order and without repeating one it already holds. The other collections are removed (collections have no trash; the change log shows what they held).",
-      "mergeSummary": "{count, plural, one {One collection is} other {# collections are}} merged into this one and removed.",
+      "mergeText": "The videos of the chosen collections are added at the end of this one, in their order and without repeating one it already holds. The other collections go to the trash and can be restored.",
+      "mergeSummary": "{count, plural, one {One collection is} other {# collections are}} merged into this one.",
       "mergeConfirm": "{count, plural, =0 {Merge} one {Merge one collection} other {Merge # collections}}",
-      "mergeDone": "{added, plural, one {# video added} other {# videos added}}, {removed, plural, one {# collection removed} other {# collections removed}}",
+      "mergeDone": "{added, plural, one {# video added} other {# videos added}}, {trashed, plural, one {# collection put in the trash} other {# collections put in the trash}}",
       "videoCount": "{count, plural, one {# video} other {# videos}}"
     },
     "filter": "Filter collections",
@@ -674,6 +692,11 @@
     "title": "Liked",
     "text": "The videos you like, most recently liked first. Save what you want to watch later under Watch later.",
     "none": "You have not liked any videos yet."
+  },
+  "Recent": {
+    "title": "Recently watched",
+    "lastWatched": "Watched {date}",
+    "empty": "You have not watched anything yet."
   },
   "Top": {
     "title": "Top list",

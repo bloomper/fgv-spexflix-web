@@ -14,7 +14,8 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
-    "\n    query Trash { trash { id title year trashedAt status } }\n": typeof types.TrashDocument,
+    "\n    query Users { users { id username displayName lastSeenAt } }\n": typeof types.UsersDocument,
+    "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n": typeof types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": typeof types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": typeof types.StorageDocument,
     "\n    query AuditLog($page: Int, $size: Int, $filter: AuditFilter) {\n        auditLog(page: $page, size: $size, filter: $filter) {\n            totalCount page size\n            entries { id at actorId actorName action entityType entityId summary }\n        }\n    }\n": typeof types.AuditLogDocument,
@@ -28,7 +29,7 @@ type Documents = {
     "\n    fragment KindFields on VideoKind { id nameSv nameEn isDefault }\n": typeof types.KindFieldsFragmentDoc,
     "\n    fragment VideoCardFields on Video {\n        id title year kind { ...KindFields } durationMs status published progressSeconds finished averageRating ratingCount liked inWatchList description\n        spex { id title year familyId categoryName revival }\n    }\n": typeof types.VideoCardFieldsFragmentDoc,
     "\n    query Me {\n        me { username displayName roles spexifyUser }\n        settings { welcomeSv welcomeEn maxUploadGb keepOriginals castingEnabled featuredVideoId }\n    }\n": typeof types.MeDocument,
-    "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n": typeof types.HomeDocument,
+    "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        thisDayVideos { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n": typeof types.HomeDocument,
     "\n    query Videos($filter: VideoFilter) {\n        videos(filter: $filter) {\n            ...VideoCardFields\n        }\n        categories { id name videoCount }\n        years\n        videoKinds { ...KindFields }\n    }\n": typeof types.VideosDocument,
     "\n    query VideoKinds {\n        videoKinds { ...KindFields position videoCount }\n    }\n": typeof types.VideoKindsDocument,
     "\n    query Video($id: ID!) {\n        video(id: $id) {\n            id title year kind { ...KindFields } performance performanceDate description status failure durationMs width height\n            published publishedAt participantsOnly trashedAt originalName originalSize originalKept hasThumbnails posterSeconds\n            progressSeconds finished inWatchList liked likeCount myRating averageRating ratingCount createdAt lastModifiedAt\n            spex { id title year revival parentId familyId categoryId categoryName }\n            renditions { height width bitrateKbps copied size }\n            chapters { startSeconds title spexifyTrackId spexifyTrackTitle }\n            credits { name role spexareId }\n            subtitles { language label }\n            job { id status progress attempts error createdAt startedAt finishedAt }\n            collections { id title }\n            next { id title year kind { ...KindFields } durationMs }\n        }\n    }\n": typeof types.VideoDocument,
@@ -38,6 +39,7 @@ type Documents = {
     "\n    query Search($q: String!) {\n        search(q: $q) { ...VideoCardFields }\n    }\n": typeof types.SearchDocument,
     "\n    query WatchList {\n        watchList { ...VideoCardFields }\n    }\n": typeof types.WatchListDocument,
     "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n": typeof types.LikedDocument,
+    "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n": typeof types.RecentlyWatchedDocument,
     "\n    query Top($by: TopBy!, $filter: VideoFilter, $limit: Int) {\n        topVideos(by: $by, filter: $filter, limit: $limit) { ...VideoCardFields likeCount watchCount }\n        categories { id name videoCount }\n        years\n    }\n": typeof types.TopDocument,
     "\n    query Playlists {\n        playlists { id name description isPublic owned ownerName itemCount durationSeconds updatedAt items { id video { id } } }\n    }\n": typeof types.PlaylistsDocument,
     "\n    query Playlist($id: ID!) {\n        playlist(id: $id) {\n            id name description isPublic owned ownerName itemCount durationSeconds createdAt updatedAt\n            items { id startSeconds endSeconds title durationSeconds video { ...VideoCardFields } }\n        }\n    }\n": typeof types.PlaylistDocument,
@@ -80,12 +82,15 @@ type Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": typeof types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": typeof types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": typeof types.CollectionUpdateDocument,
-    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": typeof types.CollectionsMergeDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n": typeof types.CollectionsMergeDocument,
     "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": typeof types.CollectionSplitDocument,
+    "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }": typeof types.CollectionTrashDocument,
+    "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }": typeof types.CollectionRestoreDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": typeof types.CollectionDeleteDocument,
 };
 const documents: Documents = {
-    "\n    query Trash { trash { id title year trashedAt status } }\n": types.TrashDocument,
+    "\n    query Users { users { id username displayName lastSeenAt } }\n": types.UsersDocument,
+    "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n": types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": types.StorageDocument,
     "\n    query AuditLog($page: Int, $size: Int, $filter: AuditFilter) {\n        auditLog(page: $page, size: $size, filter: $filter) {\n            totalCount page size\n            entries { id at actorId actorName action entityType entityId summary }\n        }\n    }\n": types.AuditLogDocument,
@@ -99,7 +104,7 @@ const documents: Documents = {
     "\n    fragment KindFields on VideoKind { id nameSv nameEn isDefault }\n": types.KindFieldsFragmentDoc,
     "\n    fragment VideoCardFields on Video {\n        id title year kind { ...KindFields } durationMs status published progressSeconds finished averageRating ratingCount liked inWatchList description\n        spex { id title year familyId categoryName revival }\n    }\n": types.VideoCardFieldsFragmentDoc,
     "\n    query Me {\n        me { username displayName roles spexifyUser }\n        settings { welcomeSv welcomeEn maxUploadGb keepOriginals castingEnabled featuredVideoId }\n    }\n": types.MeDocument,
-    "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n": types.HomeDocument,
+    "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        thisDayVideos { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n": types.HomeDocument,
     "\n    query Videos($filter: VideoFilter) {\n        videos(filter: $filter) {\n            ...VideoCardFields\n        }\n        categories { id name videoCount }\n        years\n        videoKinds { ...KindFields }\n    }\n": types.VideosDocument,
     "\n    query VideoKinds {\n        videoKinds { ...KindFields position videoCount }\n    }\n": types.VideoKindsDocument,
     "\n    query Video($id: ID!) {\n        video(id: $id) {\n            id title year kind { ...KindFields } performance performanceDate description status failure durationMs width height\n            published publishedAt participantsOnly trashedAt originalName originalSize originalKept hasThumbnails posterSeconds\n            progressSeconds finished inWatchList liked likeCount myRating averageRating ratingCount createdAt lastModifiedAt\n            spex { id title year revival parentId familyId categoryId categoryName }\n            renditions { height width bitrateKbps copied size }\n            chapters { startSeconds title spexifyTrackId spexifyTrackTitle }\n            credits { name role spexareId }\n            subtitles { language label }\n            job { id status progress attempts error createdAt startedAt finishedAt }\n            collections { id title }\n            next { id title year kind { ...KindFields } durationMs }\n        }\n    }\n": types.VideoDocument,
@@ -109,6 +114,7 @@ const documents: Documents = {
     "\n    query Search($q: String!) {\n        search(q: $q) { ...VideoCardFields }\n    }\n": types.SearchDocument,
     "\n    query WatchList {\n        watchList { ...VideoCardFields }\n    }\n": types.WatchListDocument,
     "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n": types.LikedDocument,
+    "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n": types.RecentlyWatchedDocument,
     "\n    query Top($by: TopBy!, $filter: VideoFilter, $limit: Int) {\n        topVideos(by: $by, filter: $filter, limit: $limit) { ...VideoCardFields likeCount watchCount }\n        categories { id name videoCount }\n        years\n    }\n": types.TopDocument,
     "\n    query Playlists {\n        playlists { id name description isPublic owned ownerName itemCount durationSeconds updatedAt items { id video { id } } }\n    }\n": types.PlaylistsDocument,
     "\n    query Playlist($id: ID!) {\n        playlist(id: $id) {\n            id name description isPublic owned ownerName itemCount durationSeconds createdAt updatedAt\n            items { id startSeconds endSeconds title durationSeconds video { ...VideoCardFields } }\n        }\n    }\n": types.PlaylistDocument,
@@ -151,8 +157,10 @@ const documents: Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": types.CollectionUpdateDocument,
-    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": types.CollectionsMergeDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n": types.CollectionsMergeDocument,
     "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": types.CollectionSplitDocument,
+    "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }": types.CollectionTrashDocument,
+    "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }": types.CollectionRestoreDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": types.CollectionDeleteDocument,
 };
 
@@ -173,7 +181,11 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    query Trash { trash { id title year trashedAt status } }\n"): (typeof documents)["\n    query Trash { trash { id title year trashedAt status } }\n"];
+export function graphql(source: "\n    query Users { users { id username displayName lastSeenAt } }\n"): (typeof documents)["\n    query Users { users { id username displayName lastSeenAt } }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n"): (typeof documents)["\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -229,7 +241,7 @@ export function graphql(source: "\n    query Me {\n        me { username display
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n"): (typeof documents)["\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n"];
+export function graphql(source: "\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        thisDayVideos { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n"): (typeof documents)["\n    query Home {\n        featuredVideo { ...VideoCardFields }\n        continueWatching(limit: 20) { ...VideoCardFields }\n        watchList { ...VideoCardFields }\n        highestRated(limit: 20) { ...VideoCardFields myRating }\n        recentVideos(limit: 20) { ...VideoCardFields }\n        thisDayVideos { ...VideoCardFields }\n        topVideos(by: RATED, limit: 20) { ...VideoCardFields }\n        likedVideos { ...VideoCardFields }\n        videoKinds { ...KindFields }\n        # Every listed video, for the rows per kind and per decade\n        videos { ...VideoCardFields }\n        collections { id title videos { ...VideoCardFields } }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -266,6 +278,10 @@ export function graphql(source: "\n    query WatchList {\n        watchList { ..
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n"): (typeof documents)["\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n"): (typeof documents)["\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -437,11 +453,19 @@ export function graphql(source: "mutation CollectionUpdate($id: ID!, $input: Col
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"): (typeof documents)["\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"];
+export function graphql(source: "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n"): (typeof documents)["\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"): (typeof documents)["\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }"): (typeof documents)["mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }"): (typeof documents)["mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

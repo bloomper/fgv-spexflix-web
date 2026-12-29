@@ -109,9 +109,13 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   counts down ten seconds and opens it with `?autoplay=1`, unless the viewer turned that off (`localStorage`
   `spexflix.autoplay`). The chapter list beside the player marks the chapter that plays.
 - **Watched**: `setWatchedAction` marks a video watched (`videoMarkWatched`) or forgets the position (`progressClear`,
-  which also takes it off "continue watching", where each card has a button for it).
+  which also takes it off "continue watching", where each card has a button for it). `/recent` (_Senast sett_) lists
+  what the user has watched, some of it or to the end, or marked as watched, most recent first (`recentlyWatched`, with
+  `lastWatchedAt`); it is Spexify's _Senast spelat_.
 - **Collections** (`/collections`, edited under `/manage/collections`) are videos in an order of their own; listeners
-  see only listed videos. EDITOR creates and changes them, ADMIN deletes them.
+  see only listed videos. EDITOR creates and changes them, merges and splits them, and moves them to
+  the trash; ADMIN deletes one there for good. Collections merged into another go to the trash too. One in the trash is
+  shown nowhere else (`trashedCollections`).
 - **Only for participants** (`Video.participantsOnly`, the check box in `VideoForm`, only for a video about a spex): the
   server shows such a video only to members active in one of its spex (it asks Spexregister) and to editors, and
   leaves it out of every list for anyone else; the video page shows a _Bara för medverkande i spexet_ badge. Don't call
@@ -153,9 +157,10 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   next item (not `Video.next`) follows after the countdown. Clips do not mark the video as watched.
 - **The start page** looks like a streaming service's: a hero (`Hero`) with `featuredVideo` (an admin's pick in
   `/admin/settings`, else the newest show), then the greeting with the welcome text, then rows of cards that scroll
-  sideways (`VideoRow`, `RowScroller`): continue watching, _Se senare_ (the watch list), recently published, the top
-  list, one row per video kind (from `videoKinds`, never hardcoded: `groupByKind` in `src/utils/rows.ts`), liked,
-  one per decade, one per collection, and what the user rated highest. A row with nothing in it is not shown.
+  sideways (`VideoRow`, `RowScroller`): continue watching, _Se senare_ (the watch list), recently published, _this
+  day_ (`thisDayVideos`: videos of spex that premiered on today's date), the top list, one row per video kind (from
+  `videoKinds`, never hardcoded: `groupByKind` in `src/utils/rows.ts`), liked, one per decade, one per collection, and
+  what the user rated highest. A row with nothing in it is not shown.
 - **Cards** (`VideoCard`) are 16:9 stills that grow on hover, keyboard focus or a long press (phones) and then show
   the year, kind, length, rating, progress and buttons to play (`?autoplay=1`), save in _Se senare_ and _more info_,
   which opens the main spex's title page. `VideoGrid` stays for the list pages (videos, search, top list, liked).
@@ -180,7 +185,7 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   changes on its edit page. Record kinds and their pages are in `src/app/(app)/manage/audit/links.ts`.
 - **Editors** work under `/manage` (videos, collections, the processing queue, the trash, the change log), **admins**
   under
-  `/admin` (storage, settings). Only `READY` videos can be published.
+  `/admin` (storage, who has used Spexflix and when, video kinds, maintenance, settings). Only `READY` videos can be published.
 - **Publishing many at once** (`/manage/publish`, _Publicera_): after an import every video arrives unpublished.
   `BulkPublish` (`src/components/video/bulk-publish.client.tsx`) lists the unpublished `READY` videos with checkboxes,
   _Publish selected (n)_ and _Publish all (n)_, asks first, and `publishVideosAction` (`videosPublish`) publishes each

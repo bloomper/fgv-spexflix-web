@@ -7,6 +7,7 @@ import {
   Clock,
   Drama,
   Heart,
+  History,
   House,
   Layers,
   Users,
@@ -72,6 +73,7 @@ export function AppSidebar({ roles, accountUrl, ...props }: AppSidebarProps) {
       { title: t("Nav.collections"), url: "/collections", icon: Layers, isActive: pathname.startsWith("/collections") },
       { title: t("Nav.watchList"), url: "/watchlist", icon: Clock, isActive: pathname.startsWith("/watchlist") },
       { title: t("Nav.liked"), url: "/liked", icon: Heart, isActive: pathname.startsWith("/liked") },
+      { title: t("Nav.recent"), url: "/recent", icon: History, isActive: pathname.startsWith("/recent") },
       { title: t("Nav.playlists"), url: "/playlists", icon: ListVideo, isActive: pathname.startsWith("/playlists") },
       { title: t("Nav.credits"), url: "/credits", icon: Users, isActive: pathname.startsWith("/credits") },
     ];
@@ -99,6 +101,7 @@ export function AppSidebar({ roles, accountUrl, ...props }: AppSidebarProps) {
         isActive: pathname.startsWith("/admin/"),
         items: [
           { title: t("Nav.adminStorage"), url: "/admin/storage" },
+          { title: t("Nav.adminUsers"), url: "/admin/users" },
           { title: t("Nav.adminKinds"), url: "/admin/kinds" },
           { title: t("Nav.adminMaintenance"), url: "/admin/maintenance" },
           { title: t("Nav.adminSettings"), url: "/admin/settings" },

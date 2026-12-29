@@ -14,7 +14,7 @@ import { Page, PageHeader } from "@bloomper/fgv-web-ui/shell/page-header";
 import { FilterBar, FilterReset, FilterSelect, FilterToggle } from "@bloomper/fgv-web-ui/shell/url-filters";
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SORTS: VideoSort[] = ["YEAR_DESC", "YEAR_ASC", "TITLE", "PUBLISHED", "RATING", "LIKES"];
+const SORTS: VideoSort[] = ["YEAR_DESC", "YEAR_ASC", "TITLE", "PUBLISHED", "RATING", "LIKES", "WATCHED"];
 
 type Params = {
   category?: string;

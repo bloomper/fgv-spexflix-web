@@ -80,6 +80,16 @@ export default async function HomePage() {
             more={{ href: "/videos?sort=PUBLISHED", label: t("allVideos") }}
           />
           <VideoRow
+            id="this-day"
+            title={t("thisDay")}
+            videos={home.thisDayVideos}
+            label={(video) => {
+              const year = home.thisDayVideos.find((item) => item.id === video.id)?.spex[0]?.year;
+
+              return year ? t("premiered", { year }) : null;
+            }}
+          />
+          <VideoRow
             id="top"
             title={t("topRated")}
             videos={home.topVideos}

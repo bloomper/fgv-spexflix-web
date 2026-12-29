@@ -75,16 +75,67 @@ test.describe("Managing collections", () => {
     await expect(page.getByRole("link", { name: "Skapade samlingen Bästa numren", exact: true })).toBeVisible();
   });
 
-  test("only an admin deletes a collection", async ({ page, loginAs }) => {
+  test("an editor moves a collection to the trash and restores it, but only an admin deletes it", async ({
+    page,
+    loginAs,
+    mock,
+  }) => {
+    const trash = async () => {
+      await page.goto(`/manage/collections/${uuidOf(500)}`);
+      await page.getByRole("button", { name: "Lägg i papperskorgen" }).click();
+      await answerDialog(page, "Lägg i papperskorgen");
+      await expect(page).toHaveURL(/\/manage\/collections$/);
+      await expect(page.getByText("Det finns inga samlingar ännu.")).toBeVisible();
+    };
+
     await loginAs("editor");
-    await page.goto(`/manage/collections/${uuidOf(500)}`);
-    await expect(page.getByRole("button", { name: "Radera samlingen" })).toHaveCount(0);
+    await trash();
+    // Gone from the video's page too
+    await page.goto(`/videos/${uuidOf(1)}`);
+    await expect(page.getByRole("heading", { level: 1, name: "Nobel" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Nobel genom åren" })).toHaveCount(0);
+
+    await page.goto("/manage/trash");
+    const item = page.getByRole("listitem").filter({ hasText: "Nobel genom åren" });
+
+    await expect(item).toContainText("3 filmer");
+    await expect(item.getByRole("button", { name: "Radera" })).toHaveCount(0);
+    await item.getByRole("button", { name: "Återställ" }).click();
+    await expect(page.getByText("Papperskorgen är tom.")).toBeVisible();
+    await page.goto(`/collections/${uuidOf(500)}`);
+    await expect(page.getByRole("heading", { level: 1, name: "Nobel genom åren" })).toBeVisible();
 
     await loginAs("admin");
+    await trash();
+    await page.goto("/manage/trash");
+    await item.getByRole("button", { name: "Radera" }).click();
+    await answerDialog(page, "Radera");
+    await expect(page.getByText("Papperskorgen är tom.")).toBeVisible();
+    expect((await mock.state()).collections).toEqual([]);
+    expect((await mock.state()).videos).toHaveLength(4);
+  });
+
+  test("merging puts the other collection in the trash", async ({ page, loginAs, mock }) => {
+    await loginAs("editor");
+    await page.goto("/manage/collections/new");
+    await page.getByLabel("Titel").fill("Akt 2");
+    await page.getByLabel("Lägg till film").selectOption({ label: "Extranumret, 1975" });
+    await page.getByRole("button", { name: "Lägg till", exact: true }).click();
+    await page.getByRole("button", { name: "Skapa" }).click();
+    await expect(page).toHaveURL(/\/manage\/collections\/[0-9a-f-]{36}$/);
+
     await page.goto(`/manage/collections/${uuidOf(500)}`);
-    await page.getByRole("button", { name: "Radera samlingen" }).click();
-    await answerDialog(page, "Radera samlingen");
-    await expect(page).toHaveURL(/\/manage\/collections$/);
-    await expect(page.getByText("Det finns inga samlingar ännu.")).toBeVisible();
+    await page.getByRole("button", { name: "Slå ihop med andra samlingar…" }).click();
+
+    const dialog = page.getByRole("dialog");
+
+    await expect(dialog.getByText("De andra samlingarna läggs i papperskorgen och kan återställas.")).toBeVisible();
+    await dialog.getByRole("checkbox", { name: /Akt 2/ }).click();
+    await dialog.getByRole("button", { name: "Slå ihop med en samling" }).click();
+    await expect(page.getByText("0 filmer lades till, 1 samling lades i papperskorgen")).toBeVisible();
+    expect((await mock.state()).collections.find((c) => c.title === "Akt 2")?.trashedAt).toBeTruthy();
+
+    await page.goto("/manage/trash");
+    await expect(page.getByRole("listitem").filter({ hasText: "Akt 2" })).toBeVisible();
   });
 });

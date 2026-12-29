@@ -202,6 +202,7 @@
     "auditLog": "Ändringslogg",
     "admin": "Administration",
     "adminStorage": "Lagring",
+    "adminUsers": "Användare",
     "adminMaintenance": "Underhåll",
     "adminSettings": "Inställningar",
     "adminKinds": "Filmsorter",
@@ -210,6 +211,7 @@
     "manageCollections": "Samlingar",
     "publish": "Publicera",
     "liked": "Gillat",
+    "recent": "Senast sett",
     "playlists": "Spellistor",
     "top": "Topplistan"
   },
@@ -221,6 +223,8 @@
     "continueWatching": "Fortsätt titta",
     "recent": "Senast publicerat",
     "allVideos": "Alla filmer",
+    "thisDay": "Den här dagen",
+    "premiered": "Premiär {year}",
     "empty": "Inga filmer är publicerade ännu.",
     "highestRated": "Högst betyg av dig",
     "forget": "Ta bort {title} från Fortsätt titta",
@@ -332,13 +336,17 @@
   },
   "Trash": {
     "title": "Papperskorgen",
-    "text": "Filmer i papperskorgen syns inte för någon. Återställ dem här; en administratör kan radera dem för gott.",
-    "textAdmin": "Filmer i papperskorgen syns inte för någon. Att radera tar bort filerna för gott.",
+    "text": "Filmer och samlingar i papperskorgen syns inte för någon. Återställ dem här; en administratör kan radera dem för gott.",
+    "textAdmin": "Filmer och samlingar i papperskorgen syns inte för någon. Att radera en film tar bort filerna för gott; en samlings filmer finns kvar.",
     "empty": "Papperskorgen är tom.",
+    "videos": "Filmer",
+    "collections": "Samlingar",
+    "videoCount": "{count, plural, one {# film} other {# filmer}}",
     "trashedAt": "i papperskorgen sedan {date}",
     "restore": "Återställ",
     "delete": "Radera",
     "confirmDelete": "Radera {title} och dess filer för gott?",
+    "confirmDeleteCollection": "Radera samlingen {title} för gott? Filmerna finns kvar.",
     "emptyTrash": "Töm papperskorgen",
     "confirmEmpty": "Radera allt i papperskorgen och filerna för gott?"
   },
@@ -421,7 +429,8 @@
       "TITLE": "Titel",
       "PUBLISHED": "Senast publicerat",
       "RATING": "Högst betyg",
-      "LIKES": "Mest gillat"
+      "LIKES": "Mest gillat",
+      "WATCHED": "Mest sett"
     },
     "filters": "Filtrera filmer",
     "decades": "Årtionde",
@@ -535,6 +544,13 @@
     "renditions": "Kvalitetsnivåer",
     "free": "Ledigt"
   },
+  "AdminUsers": {
+    "title": "Användare",
+    "text": "Alla som har använt Spexflix. Åtkomst ges och tas bort i Keycloak.",
+    "none": "Ingen har använt Spexflix ännu.",
+    "user": "Användare",
+    "lastSeen": "Senast sedd"
+  },
   "AdminMaintenance": {
     "title": "Underhåll",
     "text": "Jobben som servern kör enligt schema, i svensk tid. Du kan också starta ett nu.",
@@ -625,9 +641,11 @@
     "create": "Skapa",
     "saved": "Samlingen är sparad.",
     "view": "Visa samlingen",
-    "delete": "Radera samlingen",
-    "confirmDelete": "Radera samlingen?",
-    "confirmDeleteText": "Filmerna finns kvar.",
+    "trash": "Lägg samlingen i papperskorgen",
+    "trashText": "Samlingen döljs överallt utom i papperskorgen och kan återställas därifrån. Filmerna finns kvar.",
+    "confirmTrash": "Lägga samlingen {title} i papperskorgen?",
+    "toTrash": "Lägg i papperskorgen",
+    "trashed": "Lagt i papperskorgen",
     "restructure": {
       "title": "Slå ihop och dela upp",
       "text": "För det en import grupperat fel: delarna av en föreställning som blev flera samlingar, eller två föreställningar i en. Filmerna ändras inte.",
@@ -640,10 +658,10 @@
       "splitAll": "Minst en film måste vara kvar i samlingen.",
       "splitConfirm": "{count, plural, =0 {Dela upp} one {Flytta # film} other {Flytta # filmer}}",
       "splitDone": "{count, plural, one {# film flyttades} other {# filmer flyttades}} till den nya samlingen",
-      "mergeText": "Filmerna i de valda samlingarna läggs sist i den här, i sin ordning och utan att upprepa en film som redan finns. De andra samlingarna tas bort (papperskorg finns inte för samlingar; ändringsloggen visar vad de innehöll).",
-      "mergeSummary": "{count, plural, one {En samling} other {# samlingar}} slås ihop med den här och tas bort.",
+      "mergeText": "Filmerna i de valda samlingarna läggs sist i den här, i sin ordning och utan att upprepa en film som redan finns. De andra samlingarna läggs i papperskorgen och kan återställas.",
+      "mergeSummary": "{count, plural, one {En samling} other {# samlingar}} slås ihop med den här.",
       "mergeConfirm": "{count, plural, =0 {Slå ihop} one {Slå ihop med en samling} other {Slå ihop med # samlingar}}",
-      "mergeDone": "{added, plural, one {# film lades till} other {# filmer lades till}}, {removed, plural, one {# samling togs bort} other {# samlingar togs bort}}",
+      "mergeDone": "{added, plural, one {# film lades till} other {# filmer lades till}}, {trashed, plural, one {# samling lades i papperskorgen} other {# samlingar lades i papperskorgen}}",
       "videoCount": "{count, plural, one {# film} other {# filmer}}"
     },
     "filter": "Filtrera samlingar",
@@ -674,6 +692,11 @@
     "title": "Gillat",
     "text": "Filmerna du gillar, senast gillad först. Spara det du vill se senare under Se senare.",
     "none": "Du har inte gillat några filmer ännu."
+  },
+  "Recent": {
+    "title": "Senast sett",
+    "lastWatched": "Sedd {date}",
+    "empty": "Du har inte sett något ännu."
   },
   "Top": {
     "title": "Topplistan",

@@ -4,8 +4,14 @@ import { graphql } from "@/gql";
 import { runMutation, runQuery } from "@/lib/graphql.server";
 import type { AuditFilter, MaintenanceJob, SettingsInput } from "@/gql/graphql";
 
+const UsersQuery = graphql(`
+    query Users { users { id username displayName lastSeenAt } }
+`);
 const TrashQuery = graphql(`
-    query Trash { trash { id title year trashedAt status } }
+    query Trash {
+        trash { id title year trashedAt status }
+        trashedCollections { id title trashedAt videos { id } }
+    }
 `);
 const QueueQuery = graphql(`
     query Queue {
@@ -44,7 +50,12 @@ const SpexipediaSyncQuery = graphql(`
     query SpexipediaSync { spexipediaSync { lastPulledAt lastSuccess lastError skipped { sequence kind id change error skippedAt } } }
 `);
 
-export const getTrash = async () => (await runQuery(TrashQuery, {}))?.trash ?? [];
+export const getUsers = async () => (await runQuery(UsersQuery, {}))?.users ?? [];
+export const getTrash = async () => {
+  const data = await runQuery(TrashQuery, {});
+
+  return { videos: data?.trash ?? [], collections: data?.trashedCollections ?? [] };
+};
 export const getQueue = async () => (await runQuery(QueueQuery, {}))?.processingQueue ?? [];
 export const getStorage = async () => (await runQuery(StorageQuery, {}))?.storage;
 export const getAuditLog = async (page: number, size: number, filter: AuditFilter = {}) =>

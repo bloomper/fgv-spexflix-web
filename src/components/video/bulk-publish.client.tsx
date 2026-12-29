@@ -77,7 +77,7 @@ export function BulkPublish({
         {t("notReady", { count: notReady })}{" "}
         <Link
           href="/manage/queue"
-          className="text-link hover:underline"
+          className="text-link hover:text-link/80"
         >
           {t("queue")}
         </Link>
