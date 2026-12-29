@@ -39,6 +39,7 @@ type Documents = {
     "\n    query Search($q: String!) {\n        search(q: $q) { ...VideoCardFields }\n    }\n": typeof types.SearchDocument,
     "\n    query WatchList {\n        watchList { ...VideoCardFields }\n    }\n": typeof types.WatchListDocument,
     "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n": typeof types.LikedDocument,
+    "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n": typeof types.RecentlyWatchedDocument,
     "\n    query Top($by: TopBy!, $filter: VideoFilter, $limit: Int) {\n        topVideos(by: $by, filter: $filter, limit: $limit) { ...VideoCardFields likeCount watchCount }\n        categories { id name videoCount }\n        years\n    }\n": typeof types.TopDocument,
     "\n    query Playlists {\n        playlists { id name description isPublic owned ownerName itemCount durationSeconds updatedAt items { id video { id } } }\n    }\n": typeof types.PlaylistsDocument,
     "\n    query Playlist($id: ID!) {\n        playlist(id: $id) {\n            id name description isPublic owned ownerName itemCount durationSeconds createdAt updatedAt\n            items { id startSeconds endSeconds title durationSeconds video { ...VideoCardFields } }\n        }\n    }\n": typeof types.PlaylistDocument,
@@ -111,6 +112,7 @@ const documents: Documents = {
     "\n    query Search($q: String!) {\n        search(q: $q) { ...VideoCardFields }\n    }\n": types.SearchDocument,
     "\n    query WatchList {\n        watchList { ...VideoCardFields }\n    }\n": types.WatchListDocument,
     "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n": types.LikedDocument,
+    "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n": types.RecentlyWatchedDocument,
     "\n    query Top($by: TopBy!, $filter: VideoFilter, $limit: Int) {\n        topVideos(by: $by, filter: $filter, limit: $limit) { ...VideoCardFields likeCount watchCount }\n        categories { id name videoCount }\n        years\n    }\n": types.TopDocument,
     "\n    query Playlists {\n        playlists { id name description isPublic owned ownerName itemCount durationSeconds updatedAt items { id video { id } } }\n    }\n": types.PlaylistsDocument,
     "\n    query Playlist($id: ID!) {\n        playlist(id: $id) {\n            id name description isPublic owned ownerName itemCount durationSeconds createdAt updatedAt\n            items { id startSeconds endSeconds title durationSeconds video { ...VideoCardFields } }\n        }\n    }\n": types.PlaylistDocument,
@@ -272,6 +274,10 @@ export function graphql(source: "\n    query WatchList {\n        watchList { ..
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n"): (typeof documents)["\n    query Liked {\n        likedVideos { ...VideoCardFields }\n    }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n"): (typeof documents)["\n    query RecentlyWatched {\n        recentlyWatched { ...VideoCardFields lastWatchedAt }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

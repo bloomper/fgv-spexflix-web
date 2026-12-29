@@ -124,6 +124,11 @@ const LikedQuery = graphql(`
         likedVideos { ...VideoCardFields }
     }
 `);
+const RecentlyWatchedQuery = graphql(`
+    query RecentlyWatched {
+        recentlyWatched { ...VideoCardFields lastWatchedAt }
+    }
+`);
 const TopQuery = graphql(`
     query Top($by: TopBy!, $filter: VideoFilter, $limit: Int) {
         topVideos(by: $by, filter: $filter, limit: $limit) { ...VideoCardFields likeCount watchCount }
@@ -329,6 +334,7 @@ export const watchListRemove = (videoId: string) => runMutation(WatchListRemoveM
 export const progressClear = (videoId: string) => runMutation(ProgressClearMutation, { videoId });
 export const videoMarkWatched = (videoId: string) => runMutation(VideoMarkWatchedMutation, { videoId });
 export const getLiked = async () => (await runQuery(LikedQuery, {}))?.likedVideos ?? [];
+export const getRecentlyWatched = async () => (await runQuery(RecentlyWatchedQuery, {}))?.recentlyWatched ?? [];
 export const getTop = (by: TopBy, filter: VideoFilter, limit = 50) => runQuery(TopQuery, { by, filter, limit });
 export const getPlaylists = async () => (await runQuery(PlaylistsQuery, {}))?.playlists ?? [];
 export const getPlaylist = async (id: string) => (await runQuery(PlaylistQuery, { id }))?.playlist ?? null;

@@ -114,6 +114,7 @@ export async function setWatchedAction(videoId: string, watched: boolean): Promi
     try {
       await (watched ? videoMarkWatched(videoId) : progressClear(videoId));
       revalidatePath("/");
+      revalidatePath("/recent");
       revalidatePath(`/videos/${videoId}`);
       return true;
     } catch {

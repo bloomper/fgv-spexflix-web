@@ -153,6 +153,8 @@ function resetState() {
     ],
     finished: new Set(),
     progress: {},
+    // When the viewer last watched each video
+    watchedAt: {},
     // The viewer's ratings by video id, and everyone else's
     ratings: {},
     otherRatings: { [uuidOf(1)]: [5] },
@@ -212,6 +214,7 @@ const kindOf = (kindId) => ({
   ...state.kinds.find((kind) => kind.id === kindId),
   isDefault: sortedKinds()[0]?.id === kindId,
 });
+const isWatched = (id) => state.finished.has(id) || (state.progress[id] ?? 0) > 0;
 const ratingsOf = (id) => [...(state.otherRatings[id] ?? []), ...(state.ratings[id] ? [state.ratings[id]] : [])];
 const personal = (v) => ({
   ...v,
@@ -221,6 +224,7 @@ const personal = (v) => ({
   ratingCount: ratingsOf(v.id).length,
   progressSeconds: state.progress[v.id] ?? null,
   finished: state.finished.has(v.id),
+  lastWatchedAt: isWatched(v.id) ? (state.watchedAt[v.id] ?? "2026-10-31T10:00:00Z") : null,
   inWatchList: state.watchList.has(v.id),
   liked: state.liked.includes(v.id),
   likeCount: (state.otherLikes[v.id] ?? 0) + (state.liked.includes(v.id) ? 1 : 0),
@@ -401,6 +405,12 @@ const resolvers = {
       .sort((a, b) => b.averageRating - a.averageRating),
     likedVideos: [...state.liked].reverse().map((id) => personal(videoById(id))),
   }),
+  RecentlyWatched: () => ({
+    recentlyWatched: state.videos
+      .filter((v) => listed(v) && isWatched(v.id))
+      .map(personal)
+      .sort((a, b) => b.lastWatchedAt.localeCompare(a.lastWatchedAt)),
+  }),
   Liked: () => ({ likedVideos: [...state.liked].reverse().map((id) => personal(videoById(id))) }),
   Top: (persona, { by }) => {
     const score = (v) =>
@@ -512,7 +522,9 @@ const resolvers = {
           ? a.title.localeCompare(b.title, "sv")
           : filter?.sort === "LIKES"
             ? b.likeCount - a.likeCount
-            : 0
+            : filter?.sort === "WATCHED"
+              ? b.watchCount - a.watchCount
+              : 0
       ),
     categories,
     years: [1975],
@@ -585,6 +597,7 @@ const resolvers = {
   VideoMarkWatched: (persona, { videoId }) => {
     state.progress[videoId] = 0;
     state.finished.add(videoId);
+    state.watchedAt[videoId] = new Date().toISOString();
     return { videoMarkWatched: null };
   },
   Playback: (persona, { videoId }) => {

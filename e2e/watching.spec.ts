@@ -182,3 +182,41 @@ test.describe("Ratings", () => {
     ).toBeVisible();
   });
 });
+
+test.describe("Recently watched", () => {
+  test("lists what the viewer has watched, most recent first, with the date", async ({ page, loginAs, mock }) => {
+    await loginAs("viewer");
+    await page.goto("/recent");
+    await expect(page.getByText("Du har inte sett något ännu.")).toBeVisible();
+
+    // One started some time ago, one marked as watched just now
+    await mock.progress(uuidOf(1), 30);
+    await page.goto(`/videos/${uuidOf(4)}`);
+    await page.getByRole("button", { name: "Markera som sedd" }).click();
+    await expect.poll(async () => (await mock.state()).finished).toEqual([uuidOf(4)]);
+
+    await page.goto("/");
+    await page.locator('[data-slot="sidebar"]:visible').getByRole("link", { name: "Senast sett" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Senast sett" })).toBeVisible();
+
+    const videos = page.getByRole("main").getByRole("link", { name: /Nobel|Extranumret/ });
+
+    await expect(videos).toHaveCount(2);
+    await expect(videos.nth(0)).toContainText("Extranumret");
+    await expect(videos.nth(1)).toContainText("Sedd 2026-10-31");
+  });
+
+  test("sorts the videos by most watched", async ({ page, loginAs, mock }) => {
+    await loginAs("viewer");
+    await page.goto(`/videos/${uuidOf(4)}`);
+    await page.getByRole("button", { name: "Markera som sedd" }).click();
+    await expect.poll(async () => (await mock.state()).finished).toEqual([uuidOf(4)]);
+
+    await page.goto("/videos");
+    await page.getByLabel("Ordning").selectOption({ label: "Mest sett" });
+    await expect(page).toHaveURL(/sort=WATCHED/);
+    await expect(page.getByRole("main").getByRole("link", { name: /Nobel|Extranumret/ }).first()).toContainText(
+      "Extranumret"
+    );
+  });
+});

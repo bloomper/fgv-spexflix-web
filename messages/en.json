@@ -211,6 +211,7 @@
     "manageCollections": "Collections",
     "publish": "Publish",
     "liked": "Liked",
+    "recent": "Recently watched",
     "playlists": "Playlists",
     "top": "Top list"
   },
@@ -424,7 +425,8 @@
       "TITLE": "Title",
       "PUBLISHED": "Recently published",
       "RATING": "Highest rated",
-      "LIKES": "Most liked"
+      "LIKES": "Most liked",
+      "WATCHED": "Most watched"
     },
     "filters": "Filter videos",
     "decades": "Decade",
@@ -684,6 +686,11 @@
     "title": "Liked",
     "text": "The videos you like, most recently liked first. Save what you want to watch later under Watch later.",
     "none": "You have not liked any videos yet."
+  },
+  "Recent": {
+    "title": "Recently watched",
+    "lastWatched": "Watched {date}",
+    "empty": "You have not watched anything yet."
   },
   "Top": {
     "title": "Top list",

@@ -109,7 +109,9 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   counts down ten seconds and opens it with `?autoplay=1`, unless the viewer turned that off (`localStorage`
   `spexflix.autoplay`). The chapter list beside the player marks the chapter that plays.
 - **Watched**: `setWatchedAction` marks a video watched (`videoMarkWatched`) or forgets the position (`progressClear`,
-  which also takes it off "continue watching", where each card has a button for it).
+  which also takes it off "continue watching", where each card has a button for it). `/recent` (_Senast sett_) lists
+  what the user has watched, some of it or to the end, or marked as watched, most recent first (`recentlyWatched`, with
+  `lastWatchedAt`); it is Spexify's _Senast spelat_.
 - **Collections** (`/collections`, edited under `/manage/collections`) are videos in an order of their own; listeners
   see only listed videos. EDITOR creates and changes them, ADMIN deletes them.
 - **Only for participants** (`Video.participantsOnly`, the check box in `VideoForm`, only for a video about a spex): the

@@ -211,6 +211,7 @@
     "manageCollections": "Samlingar",
     "publish": "Publicera",
     "liked": "Gillat",
+    "recent": "Senast sett",
     "playlists": "Spellistor",
     "top": "Topplistan"
   },
@@ -424,7 +425,8 @@
       "TITLE": "Titel",
       "PUBLISHED": "Senast publicerat",
       "RATING": "Högst betyg",
-      "LIKES": "Mest gillat"
+      "LIKES": "Mest gillat",
+      "WATCHED": "Mest sett"
     },
     "filters": "Filtrera filmer",
     "decades": "Årtionde",
@@ -684,6 +686,11 @@
     "title": "Gillat",
     "text": "Filmerna du gillar, senast gillad först. Spara det du vill se senare under Se senare.",
     "none": "Du har inte gillat några filmer ännu."
+  },
+  "Recent": {
+    "title": "Senast sett",
+    "lastWatched": "Sedd {date}",
+    "empty": "Du har inte sett något ännu."
   },
   "Top": {
     "title": "Topplistan",
