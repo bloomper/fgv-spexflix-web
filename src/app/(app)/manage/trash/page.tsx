@@ -9,7 +9,7 @@ import { Page, PageHeader } from "@bloomper/fgv-web-ui/shell/page-header";
 export default async function TrashPage() {
   return withPolicyPage(Policies.editor.requireEditor, async (authz) => {
     const t = await getTranslations("Trash");
-    const videos = await getTrash();
+    const { videos, collections } = await getTrash();
 
     return (
       <Page variant="content">
@@ -19,7 +19,18 @@ export default async function TrashPage() {
         />
         <TrashList
           admin={isAdmin(authz.roles)}
-          videos={videos}
+          videos={videos.map(({ id, title, year, trashedAt }) => ({
+            id,
+            title,
+            trashedAt,
+            detail: year ? String(year) : undefined,
+          }))}
+          collections={collections.map((collection) => ({
+            id: collection.id,
+            title: collection.title,
+            trashedAt: collection.trashedAt,
+            detail: t("videoCount", { count: collection.videos.length }),
+          }))}
         />
       </Page>
     );

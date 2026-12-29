@@ -6,8 +6,10 @@ import {
   creditsSet,
   collectionCreate,
   collectionDelete,
+  collectionRestore,
   collectionsMerge,
   collectionSplit,
+  collectionTrash,
   collectionUpdate,
   getSpexifyTracks,
   searchSpex,
@@ -151,6 +153,7 @@ export async function emptyTrashAction(): Promise<ActionResult<null>> {
   return admin(async () => {
     await trashEmpty();
     changed();
+    collectionsChanged();
     return null;
   });
 }
@@ -211,6 +214,7 @@ export async function removeSubtitleAction(id: string, language: string): Promis
 function collectionsChanged(id?: string) {
   revalidatePath("/collections");
   revalidatePath("/manage/collections");
+  revalidatePath("/manage/trash");
   if (id) {
     revalidatePath(`/collections/${id}`);
     revalidatePath(`/manage/collections/${id}`);
@@ -243,9 +247,9 @@ export async function updateCollectionAction(id: string, input: CollectionInput)
   });
 }
 
-export type MergeResult = { added: number; removed: number };
+export type MergeResult = { added: number; trashed: number };
 
-/** Merges the other collections into this one: their videos are appended, and they are removed. */
+/** Merges the other collections into this one: their videos are appended, and they go to the trash. */
 export async function mergeCollectionsAction(targetId: string, sourceIds: string[]): Promise<ActionResult<MergeResult | undefined>> {
   requireId(targetId);
   sourceIds.forEach(requireId);
@@ -275,6 +279,18 @@ export async function splitCollectionAction(
   });
 }
 
+/** Moves a collection to the trash, or restores it. The home page has a row per collection. */
+export async function trashCollectionAction(id: string, trashed: boolean): Promise<ActionResult<null>> {
+  requireId(id);
+  return editor(async () => {
+    await (trashed ? collectionTrash(id) : collectionRestore(id));
+    collectionsChanged(id);
+    revalidatePath("/");
+    return null;
+  });
+}
+
+/** Deletes a collection in the trash for good; its videos stay. */
 export async function deleteCollectionAction(id: string): Promise<ActionResult<null>> {
   requireId(id);
   return admin(async () => {

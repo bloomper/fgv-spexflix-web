@@ -90,7 +90,13 @@ type MockState = {
   ratings: Record<string, number>;
   progress: Record<string, number>;
   finished: string[];
-  collections: { id: string; title: string; description: string | null; videoIds: string[] }[];
+  collections: {
+    id: string;
+    title: string;
+    description: string | null;
+    videoIds: string[];
+    trashedAt?: string | null;
+  }[];
   videos: {
     id: string;
     title: string;

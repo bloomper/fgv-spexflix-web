@@ -12,10 +12,15 @@ describe("the admin client", () => {
   });
 
   it("unwraps the query results", async () => {
-    runQuery.mockResolvedValueOnce({ trash: [{ id: "v1" }] });
-    expect(await admin.getTrash()).toEqual([{ id: "v1" }]);
+    runQuery.mockResolvedValueOnce({ trash: [{ id: "v1" }], trashedCollections: [{ id: "c1" }] });
+    expect(await admin.getTrash()).toEqual({ videos: [{ id: "v1" }], collections: [{ id: "c1" }] });
     runQuery.mockResolvedValueOnce(undefined);
-    expect(await admin.getTrash()).toEqual([]);
+    expect(await admin.getTrash()).toEqual({ videos: [], collections: [] });
+
+    runQuery.mockResolvedValueOnce({ users: [{ id: "u1" }] });
+    expect(await admin.getUsers()).toEqual([{ id: "u1" }]);
+    runQuery.mockResolvedValueOnce(undefined);
+    expect(await admin.getUsers()).toEqual([]);
 
     runQuery.mockResolvedValueOnce({ processingQueue: [{ id: "j1" }] });
     expect(await admin.getQueue()).toEqual([{ id: "j1" }]);

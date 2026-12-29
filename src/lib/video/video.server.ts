@@ -258,7 +258,7 @@ const CollectionUpdateMutation = graphql(
 );
 const CollectionsMergeMutation = graphql(`
     mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {
-        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }
+        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }
     }
 `);
 const CollectionSplitMutation = graphql(`
@@ -266,6 +266,10 @@ const CollectionSplitMutation = graphql(`
         collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }
     }
 `);
+const CollectionTrashMutation = graphql(`mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }`);
+const CollectionRestoreMutation = graphql(
+  `mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }`
+);
 const CollectionDeleteMutation = graphql(`mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }`);
 
 export const getMe = () => runQuery(MeQuery, {});
@@ -368,6 +372,8 @@ export const collectionsMerge = (targetId: string, sourceIds: string[]) =>
   runMutation(CollectionsMergeMutation, { targetId, sourceIds });
 export const collectionSplit = (id: string, videoIds: string[], title: string) =>
   runMutation(CollectionSplitMutation, { id, videoIds, title });
+export const collectionTrash = (id: string) => runMutation(CollectionTrashMutation, { id });
+export const collectionRestore = (id: string) => runMutation(CollectionRestoreMutation, { id });
 export const collectionDelete = (id: string) => runMutation(CollectionDeleteMutation, { id });
 
 /**

@@ -113,7 +113,9 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   what the user has watched, some of it or to the end, or marked as watched, most recent first (`recentlyWatched`, with
   `lastWatchedAt`); it is Spexify's _Senast spelat_.
 - **Collections** (`/collections`, edited under `/manage/collections`) are videos in an order of their own; listeners
-  see only listed videos. EDITOR creates and changes them, ADMIN deletes them.
+  see only listed videos. EDITOR creates and changes them, merges and splits them, and moves them to
+  the trash; ADMIN deletes one there for good. Collections merged into another go to the trash too. One in the trash is
+  shown nowhere else (`trashedCollections`).
 - **Only for participants** (`Video.participantsOnly`, the check box in `VideoForm`, only for a video about a spex): the
   server shows such a video only to members active in one of its spex (it asks Spexregister) and to editors, and
   leaves it out of every list for anyone else; the video page shows a _Bara för medverkande i spexet_ badge. Don't call

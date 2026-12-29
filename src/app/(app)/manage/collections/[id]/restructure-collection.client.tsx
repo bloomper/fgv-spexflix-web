@@ -22,7 +22,8 @@ export function canSplit(selected: number, total: number): boolean {
 
 /**
  * Splitting a collection in two and merging others into it, for what an import grouped wrongly: the parts of one show
- * that arrived as several collections, or two shows in one. The videos themselves are not changed.
+ * that arrived as several collections, or two shows in one. The videos themselves are not changed, and the collections
+ * merged into this one go to the trash.
  */
 export function RestructureCollection({
   collectionId,
@@ -219,7 +220,7 @@ function MergeDialog({
       if (!result.ok) {
         toast.error(result.message);
       } else if (result.data) {
-        toast.success(t("mergeDone", { added: result.data.added, removed: result.data.removed }));
+        toast.success(t("mergeDone", { added: result.data.added, trashed: result.data.trashed }));
         onClose();
         router.refresh();
       }

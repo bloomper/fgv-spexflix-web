@@ -9,7 +9,7 @@ import { Button } from "@bloomper/fgv-web-ui/ui/button";
 import { CollectionForm, type CollectionVideoOption } from "@/components/video/collection-form.client";
 import {
   createCollectionAction,
-  deleteCollectionAction,
+  trashCollectionAction,
   updateCollectionAction,
 } from "@/app/(app)/manage/actions.server";
 import { useDialogs } from "@bloomper/fgv-web-ui/shell/dialogs";
@@ -18,14 +18,13 @@ import { track } from "@bloomper/fgv-web-ui/shell/track";
 type Props = {
   collection?: { id: string; title: string; description?: string | null; videoIds: string[] };
   videos: CollectionVideoOption[];
-  canDelete?: boolean;
 };
 
 /**
- * Creates a collection, or changes or (for ADMIN) deletes one. The new collection's form starts over after saving, as
+ * Creates a collection, or changes one or moves it to the trash. The new collection's form starts over after saving, as
  * Cache Components keep the page mounted.
  */
-export function CollectionEditor({ collection, videos, canDelete = false }: Props) {
+export function CollectionEditor({ collection, videos }: Props) {
   const t = useTranslations("Collections");
   const router = useRouter();
   const { confirm } = useDialogs();
@@ -66,33 +65,37 @@ export function CollectionEditor({ collection, videos, canDelete = false }: Prop
           return true;
         }}
       />
-      {collection && canDelete && (
-        <Button
-          variant="outline"
-          onClick={async () => {
-            if (
-              !(await confirm({
-                title: t("confirmDelete"),
-                description: t("confirmDeleteText"),
-                confirmLabel: t("delete"),
-                destructive: true,
-              }))
-            ) {
-              return;
-            }
+      {collection && (
+        <section className="border-destructive/40 space-y-2 rounded-lg border p-4">
+          <h2 className="font-semibold">{t("trash")}</h2>
+          <p className="text-muted-foreground text-sm">{t("trashText")}</p>
+          <Button
+            variant="destructive"
+            onClick={async () => {
+              if (
+                !(await confirm({
+                  title: t("confirmTrash", { title: collection.title }),
+                  confirmLabel: t("toTrash"),
+                  destructive: true,
+                }))
+              ) {
+                return;
+              }
 
-            const result = await deleteCollectionAction(collection.id);
+              const result = await trashCollectionAction(collection.id, true);
 
-            if (result.ok) {
-              router.push("/manage/collections");
-            } else {
-              toast.error(result.message);
-            }
-          }}
-        >
-          <Trash2 />
-          {t("delete")}
-        </Button>
+              if (result.ok) {
+                toast.success(t("trashed"));
+                router.push("/manage/collections");
+              } else {
+                toast.error(result.message);
+              }
+            }}
+          >
+            <Trash2 />
+            {t("toTrash")}
+          </Button>
+        </section>
       )}
     </div>
   );

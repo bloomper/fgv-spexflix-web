@@ -274,8 +274,18 @@ const ownPlaylist = (id) => {
   }
   return found;
 };
+// Those in the trash are shown nowhere else
+const keptCollections = () => state.collections.filter((collection) => !collection.trashedAt);
+const collectionById = (id) => {
+  const found = state.collections.find((candidate) => candidate.id === id);
+
+  if (!found) {
+    throw new GraphQLError("NOT_FOUND", "Samlingen finns inte.");
+  }
+  return found;
+};
 const collectionsOf = (persona, videoId) =>
-  state.collections
+  keptCollections()
     .filter((collection) => collection.videoIds.includes(videoId))
     .map((collection) => ({ id: collection.id, title: collection.title }));
 const collectionOut = (persona, collection) => ({
@@ -287,7 +297,7 @@ const collectionOut = (persona, collection) => ({
 });
 // The next listed video: in the first collection with one after it, else of the same spex by kind and performance date
 const nextOf = (persona, current) => {
-  for (const collection of state.collections.filter((candidate) => candidate.videoIds.includes(current.id))) {
+  for (const collection of keptCollections().filter((candidate) => candidate.videoIds.includes(current.id))) {
     const ids = collection.videoIds.filter(
       (id) => id === current.id || state.videos.some((v) => v.id === id && listed(v))
     );
@@ -382,7 +392,7 @@ const resolvers = {
     watchList: state.videos.filter((v) => listed(v) && state.watchList.has(v.id)).map(personal),
     videoKinds: sortedKinds().map((kind) => kindOf(kind.id)),
     videos: state.videos.filter(listed).map(personal),
-    collections: state.collections
+    collections: keptCollections()
       .map((collection) => ({
         id: collection.id,
         title: collection.title,
@@ -544,12 +554,12 @@ const resolvers = {
     };
   },
   Collections: (persona) => ({
-    collections: state.collections
+    collections: keptCollections()
       .map((collection) => collectionOut(persona, collection))
       .filter((collection) => isEditor(persona) || collection.videos.length > 0),
   }),
   Collection: (persona, { id }) => {
-    const found = state.collections.find((collection) => collection.id === id);
+    const found = keptCollections().find((collection) => collection.id === id);
 
     return { collection: found ? collectionOut(persona, found) : null };
   },
@@ -583,8 +593,35 @@ const resolvers = {
     audit(persona, "UPDATE", id, `Ändrade samlingen ${found.title}`, "COLLECTION");
     return { collectionUpdate: { id } };
   },
+  CollectionsMerge: (persona, { targetId, sourceIds }) => {
+    requireEditor(persona);
+
+    const target = collectionById(targetId);
+    const sources = sourceIds.map(collectionById);
+    const added = [...new Set(sources.flatMap((source) => source.videoIds))].filter(
+      (id) => !target.videoIds.includes(id)
+    );
+
+    target.videoIds = [...target.videoIds, ...added];
+    sources.forEach((source) => (source.trashedAt = new Date().toISOString()));
+    return { collectionsMerge: { collection: { id: targetId }, added: added.length, trashed: sources.length } };
+  },
+  CollectionTrash: (persona, { id }) => {
+    requireEditor(persona);
+    collectionById(id).trashedAt = new Date().toISOString();
+    audit(persona, "TRASH", id, `Lade samlingen ${collectionById(id).title} i papperskorgen`, "COLLECTION");
+    return { collectionTrash: { id } };
+  },
+  CollectionRestore: (persona, { id }) => {
+    requireEditor(persona);
+    collectionById(id).trashedAt = null;
+    return { collectionRestore: { id } };
+  },
   CollectionDelete: (persona, { id }) => {
     requireAdmin(persona);
+    if (!collectionById(id).trashedAt) {
+      throw new GraphQLError("BAD_REQUEST", "Bara samlingar i papperskorgen kan raderas.");
+    }
     state.collections = state.collections.filter((collection) => collection.id !== id);
     audit(persona, "DELETE", id, "Tog bort samlingen", "COLLECTION");
     return { collectionDelete: null };
@@ -860,6 +897,7 @@ const resolvers = {
   TrashEmpty: (persona) => {
     requireAdmin(persona);
     state.videos = state.videos.filter((v) => !v.trashedAt);
+    state.collections = keptCollections();
     return { trashEmpty: null };
   },
   VideoKinds: (persona) => {
@@ -912,7 +950,12 @@ const resolvers = {
   },
   Trash: (persona) => {
     requireEditor(persona);
-    return { trash: state.videos.filter((v) => v.trashedAt).map(personal) };
+    return {
+      trash: state.videos.filter((v) => v.trashedAt).map(personal),
+      trashedCollections: state.collections
+        .filter((collection) => collection.trashedAt)
+        .map((collection) => collectionOut(persona, collection)),
+    };
   },
   Users: (persona) => {
     requireAdmin(persona);

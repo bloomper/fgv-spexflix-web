@@ -15,7 +15,7 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  */
 type Documents = {
     "\n    query Users { users { id username displayName lastSeenAt } }\n": typeof types.UsersDocument,
-    "\n    query Trash { trash { id title year trashedAt status } }\n": typeof types.TrashDocument,
+    "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n": typeof types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": typeof types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": typeof types.StorageDocument,
     "\n    query AuditLog($page: Int, $size: Int, $filter: AuditFilter) {\n        auditLog(page: $page, size: $size, filter: $filter) {\n            totalCount page size\n            entries { id at actorId actorName action entityType entityId summary }\n        }\n    }\n": typeof types.AuditLogDocument,
@@ -82,13 +82,15 @@ type Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": typeof types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": typeof types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": typeof types.CollectionUpdateDocument,
-    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": typeof types.CollectionsMergeDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n": typeof types.CollectionsMergeDocument,
     "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": typeof types.CollectionSplitDocument,
+    "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }": typeof types.CollectionTrashDocument,
+    "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }": typeof types.CollectionRestoreDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": typeof types.CollectionDeleteDocument,
 };
 const documents: Documents = {
     "\n    query Users { users { id username displayName lastSeenAt } }\n": types.UsersDocument,
-    "\n    query Trash { trash { id title year trashedAt status } }\n": types.TrashDocument,
+    "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n": types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": types.StorageDocument,
     "\n    query AuditLog($page: Int, $size: Int, $filter: AuditFilter) {\n        auditLog(page: $page, size: $size, filter: $filter) {\n            totalCount page size\n            entries { id at actorId actorName action entityType entityId summary }\n        }\n    }\n": types.AuditLogDocument,
@@ -155,8 +157,10 @@ const documents: Documents = {
     "mutation PlaylistReorder($playlistId: ID!, $itemIds: [ID!]!) { playlistReorder(playlistId: $playlistId, itemIds: $itemIds) { ...PlaylistFields } }": types.PlaylistReorderDocument,
     "mutation CollectionCreate($input: CollectionInput!) { collectionCreate(input: $input) { id } }": types.CollectionCreateDocument,
     "mutation CollectionUpdate($id: ID!, $input: CollectionInput!) { collectionUpdate(id: $id, input: $input) { id } }": types.CollectionUpdateDocument,
-    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n": types.CollectionsMergeDocument,
+    "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n": types.CollectionsMergeDocument,
     "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n": types.CollectionSplitDocument,
+    "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }": types.CollectionTrashDocument,
+    "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }": types.CollectionRestoreDocument,
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": types.CollectionDeleteDocument,
 };
 
@@ -181,7 +185,7 @@ export function graphql(source: "\n    query Users { users { id username display
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    query Trash { trash { id title year trashedAt status } }\n"): (typeof documents)["\n    query Trash { trash { id title year trashedAt status } }\n"];
+export function graphql(source: "\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n"): (typeof documents)["\n    query Trash {\n        trash { id title year trashedAt status }\n        trashedCollections { id title trashedAt videos { id } }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -449,11 +453,19 @@ export function graphql(source: "mutation CollectionUpdate($id: ID!, $input: Col
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"): (typeof documents)["\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added removed }\n    }\n"];
+export function graphql(source: "\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n"): (typeof documents)["\n    mutation CollectionsMerge($targetId: ID!, $sourceIds: [ID!]!) {\n        collectionsMerge(targetId: $targetId, sourceIds: $sourceIds) { collection { id } added trashed }\n    }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"): (typeof documents)["\n    mutation CollectionSplit($id: ID!, $videoIds: [ID!]!, $title: String!) {\n        collectionSplit(id: $id, videoIds: $videoIds, title: $title) { id }\n    }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }"): (typeof documents)["mutation CollectionTrash($id: ID!) { collectionTrash(id: $id) { id } }"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }"): (typeof documents)["mutation CollectionRestore($id: ID!) { collectionRestore(id: $id) { id } }"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
