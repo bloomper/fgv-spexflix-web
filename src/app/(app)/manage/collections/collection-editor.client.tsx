@@ -33,7 +33,8 @@ export function CollectionEditor({ collection, videos }: Props) {
   return (
     <div className="space-y-6">
       <CollectionForm
-        key={generation}
+        // Merging and splitting change what the form shows: it starts over with the new videos, or saving would undo them
+        key={`${generation}:${collection?.description ?? ""}:${collection?.videoIds.join() ?? ""}`}
         videos={videos}
         submitLabel={collection ? t("save") : t("create")}
         initial={
