@@ -38,6 +38,7 @@ const HomeQuery = graphql(`
         watchList { ...VideoCardFields }
         highestRated(limit: 20) { ...VideoCardFields myRating }
         recentVideos(limit: 20) { ...VideoCardFields }
+        thisDayVideos { ...VideoCardFields }
         topVideos(by: RATED, limit: 20) { ...VideoCardFields }
         likedVideos { ...VideoCardFields }
         videoKinds { ...KindFields }

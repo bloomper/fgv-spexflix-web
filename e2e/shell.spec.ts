@@ -58,6 +58,21 @@ test.describe("The application shell", () => {
     ).toBeVisible();
   });
 
+  test("shows the videos of spex that premiered on this day, and no row on other days", async ({ page, loginAs, mock }) => {
+    await loginAs("viewer");
+    await expect(page.getByRole("region", { name: "Föreställning" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Den här dagen" })).toHaveCount(0);
+
+    await mock.thisDay(true);
+    await page.reload();
+
+    const row = page.getByRole("region", { name: "Den här dagen" });
+
+    await expect(row.getByRole("link", { name: /Nobel/ }).first()).toBeVisible();
+    await expect(row.getByText("Premiär 1975").first()).toBeAttached();
+    await expect(row.getByText("Opublicerad film")).toHaveCount(0);
+  });
+
   test("opens a spex's title page from the list of every spex", async ({ page, loginAs }) => {
     await loginAs("viewer");
 

@@ -153,9 +153,10 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   next item (not `Video.next`) follows after the countdown. Clips do not mark the video as watched.
 - **The start page** looks like a streaming service's: a hero (`Hero`) with `featuredVideo` (an admin's pick in
   `/admin/settings`, else the newest show), then the greeting with the welcome text, then rows of cards that scroll
-  sideways (`VideoRow`, `RowScroller`): continue watching, _Se senare_ (the watch list), recently published, the top
-  list, one row per video kind (from `videoKinds`, never hardcoded: `groupByKind` in `src/utils/rows.ts`), liked,
-  one per decade, one per collection, and what the user rated highest. A row with nothing in it is not shown.
+  sideways (`VideoRow`, `RowScroller`): continue watching, _Se senare_ (the watch list), recently published, _this
+  day_ (`thisDayVideos`: videos of spex that premiered on today's date), the top list, one row per video kind (from
+  `videoKinds`, never hardcoded: `groupByKind` in `src/utils/rows.ts`), liked, one per decade, one per collection, and
+  what the user rated highest. A row with nothing in it is not shown.
 - **Cards** (`VideoCard`) are 16:9 stills that grow on hover, keyboard focus or a long press (phones) and then show
   the year, kind, length, rating, progress and buttons to play (`?autoplay=1`), save in _Se senare_ and _more info_,
   which opens the main spex's title page. `VideoGrid` stays for the list pages (videos, search, top list, liked).

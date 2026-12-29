@@ -66,6 +66,9 @@ export const test = base.extend<{
       spexify: async (up: boolean) => {
         await request.post(`${MOCK_URL}/__spexify`, { data: { up } });
       },
+      thisDay: async (premiered: boolean) => {
+        await request.post(`${MOCK_URL}/__thisday`, { data: { premiered } });
+      },
       failNext: async (operation: string, classification: string) => {
         await request.post(`${MOCK_URL}/__fail`, { data: { operation, classification } });
       },
@@ -106,6 +109,8 @@ type Mock = {
   spexregister: (up: boolean) => Promise<void>;
   /** Spexify up or down: down makes spexifyTracks empty, as the server answers. */
   spexify: (up: boolean) => Promise<void>;
+  /** Whether Nobel premiered on today's date, for "Den här dagen"; it did not unless a test says so. */
+  thisDay: (premiered: boolean) => Promise<void>;
   /** Makes the next call of a GraphQL operation, e.g. "VideoUpdate", fail with the classification, e.g. "CONFLICT". */
   failNext: (operation: string, classification: string) => Promise<void>;
   /** The worker finishes every queued job, or fails them with the message. */

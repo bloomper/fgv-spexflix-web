@@ -221,6 +221,8 @@
     "continueWatching": "Continue watching",
     "recent": "Recently published",
     "allVideos": "All videos",
+    "thisDay": "This day",
+    "premiered": "Premiered {year}",
     "empty": "No videos are published yet.",
     "highestRated": "Highest rated by you",
     "forget": "Remove {title} from Continue watching",

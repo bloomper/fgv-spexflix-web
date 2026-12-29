@@ -221,6 +221,8 @@
     "continueWatching": "Fortsätt titta",
     "recent": "Senast publicerat",
     "allVideos": "Alla filmer",
+    "thisDay": "Den här dagen",
+    "premiered": "Premiär {year}",
     "empty": "Inga filmer är publicerade ännu.",
     "highestRated": "Högst betyg av dig",
     "forget": "Ta bort {title} från Fortsätt titta",

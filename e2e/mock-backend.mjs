@@ -183,6 +183,8 @@ function resetState() {
     uploads: new Map(),
     spexregisterUp: true,
     spexifyUp: true,
+    // Whether Nobel premiered on this date
+    thisDay: false,
     failNext: new Map(),
   };
 }
@@ -392,6 +394,7 @@ const resolvers = {
       .sort((a, b) => state.ratings[b.id] - state.ratings[a.id])
       .map(personal),
     recentVideos: state.videos.filter(listed).map(personal),
+    thisDayVideos: state.thisDay ? state.videos.filter((v) => listed(v) && isAbout(v, SPEX.id)).map(personal) : [],
     topVideos: state.videos
       .filter((v) => listed(v) && ratingsOf(v.id).length)
       .map(personal)
@@ -1297,6 +1300,9 @@ async function handle(req, res, chunks) {
       res.writeHead(204).end();
     } else if (req.method === "POST" && path === "/__spexify") {
       state.spexifyUp = JSON.parse(body).up;
+      res.writeHead(204).end();
+    } else if (req.method === "POST" && path === "/__thisday") {
+      state.thisDay = JSON.parse(body).premiered;
       res.writeHead(204).end();
     } else if (req.method === "POST" && path === "/__fail") {
       const { operation, classification } = JSON.parse(body);
