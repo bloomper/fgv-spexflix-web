@@ -901,6 +901,20 @@ const resolvers = {
     requireEditor(persona);
     return { trash: state.videos.filter((v) => v.trashedAt).map(personal) };
   },
+  Users: (persona) => {
+    requireAdmin(persona);
+    return {
+      users: [
+        {
+          id: PERSONAS.viewer.sub,
+          username: PERSONAS.viewer.email,
+          displayName: PERSONAS.viewer.name,
+          lastSeenAt: "2026-10-30T10:00:00Z",
+        },
+        { id: "p-old", username: "gammal@example.org", displayName: null, lastSeenAt: "2025-01-15T10:00:00Z" },
+      ],
+    };
+  },
   AuditLog: (persona, { page = 0, size = 50, filter = {} }) => {
     requireEditor(persona);
 

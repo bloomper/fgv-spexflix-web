@@ -202,6 +202,7 @@
     "auditLog": "Ändringslogg",
     "admin": "Administration",
     "adminStorage": "Lagring",
+    "adminUsers": "Användare",
     "adminMaintenance": "Underhåll",
     "adminSettings": "Inställningar",
     "adminKinds": "Filmsorter",
@@ -536,6 +537,13 @@
     "originals": "Original",
     "renditions": "Kvalitetsnivåer",
     "free": "Ledigt"
+  },
+  "AdminUsers": {
+    "title": "Användare",
+    "text": "Alla som har använt Spexflix. Åtkomst ges och tas bort i Keycloak.",
+    "none": "Ingen har använt Spexflix ännu.",
+    "user": "Användare",
+    "lastSeen": "Senast sedd"
   },
   "AdminMaintenance": {
     "title": "Underhåll",

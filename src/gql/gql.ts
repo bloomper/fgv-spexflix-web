@@ -14,6 +14,7 @@ import type { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
+    "\n    query Users { users { id username displayName lastSeenAt } }\n": typeof types.UsersDocument,
     "\n    query Trash { trash { id title year trashedAt status } }\n": typeof types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": typeof types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": typeof types.StorageDocument,
@@ -85,6 +86,7 @@ type Documents = {
     "mutation CollectionDelete($id: ID!) { collectionDelete(id: $id) }": typeof types.CollectionDeleteDocument,
 };
 const documents: Documents = {
+    "\n    query Users { users { id username displayName lastSeenAt } }\n": types.UsersDocument,
     "\n    query Trash { trash { id title year trashedAt status } }\n": types.TrashDocument,
     "\n    query Queue {\n        processingQueue { id videoId videoTitle status progress attempts error createdAt startedAt finishedAt }\n    }\n": types.QueueDocument,
     "\n    query Storage { storage { originalsBytes renditionsBytes freeBytes videoCount } }\n": types.StorageDocument,
@@ -170,6 +172,10 @@ const documents: Documents = {
  */
 export function graphql(source: string): unknown;
 
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n    query Users { users { id username displayName lastSeenAt } }\n"): (typeof documents)["\n    query Users { users { id username displayName lastSeenAt } }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

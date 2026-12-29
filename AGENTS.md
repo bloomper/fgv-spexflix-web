@@ -181,7 +181,7 @@ The theme, the shadcn components and the application shell come from `@bloomper/
   changes on its edit page. Record kinds and their pages are in `src/app/(app)/manage/audit/links.ts`.
 - **Editors** work under `/manage` (videos, collections, the processing queue, the trash, the change log), **admins**
   under
-  `/admin` (storage, settings). Only `READY` videos can be published.
+  `/admin` (storage, who has used Spexflix and when, video kinds, maintenance, settings). Only `READY` videos can be published.
 - **Publishing many at once** (`/manage/publish`, _Publicera_): after an import every video arrives unpublished.
   `BulkPublish` (`src/components/video/bulk-publish.client.tsx`) lists the unpublished `READY` videos with checkboxes,
   _Publish selected (n)_ and _Publish all (n)_, asks first, and `publishVideosAction` (`videosPublish`) publishes each

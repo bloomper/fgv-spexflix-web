@@ -202,6 +202,7 @@
     "auditLog": "Change log",
     "admin": "Administration",
     "adminStorage": "Storage",
+    "adminUsers": "Users",
     "adminMaintenance": "Maintenance",
     "adminSettings": "Settings",
     "adminKinds": "Video kinds",
@@ -536,6 +537,13 @@
     "originals": "Originals",
     "renditions": "Quality levels",
     "free": "Free"
+  },
+  "AdminUsers": {
+    "title": "Users",
+    "text": "Everyone who has used Spexflix. Access is granted and removed in Keycloak.",
+    "none": "Nobody has used Spexflix yet.",
+    "user": "User",
+    "lastSeen": "Last seen"
   },
   "AdminMaintenance": {
     "title": "Maintenance",
